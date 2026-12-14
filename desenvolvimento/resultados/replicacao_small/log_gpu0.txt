@@ -1,0 +1,117 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1793807732.656436     225 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['early_stopping']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+device=cuda gpu=Tesla T4 bf16=False max_src=130 max_tgt=120
+tamanhos: {'train': 46680, 'validation': 5835, 'test': 5835}
+carregando pesos de: Salesforce/codet5-base
+perda ponderada: 15670/46680 exemplos (33.6%) com inserção recebem peso 2.0
+lote efetivo=32 (micro 8 x 4); 1459 atualizações/época; cronograma para 10 épocas = 14590 atualizações; lr inicial=0.00e+00
+  época 1 passo 0/5835 loss=6.2463 lr=0.00e+00
+  época 1 passo 800/5835 loss=0.2106 lr=6.85e-06
+  época 1 passo 1600/5835 loss=0.2475 lr=1.37e-05
+  época 1 passo 2400/5835 loss=0.2057 lr=2.06e-05
+  época 1 passo 3200/5835 loss=0.1304 lr=2.74e-05
+  época 1 passo 4000/5835 loss=0.1570 lr=3.43e-05
+  época 1 passo 4800/5835 loss=0.1332 lr=4.11e-05
+  época 1 passo 5600/5835 loss=0.0925 lr=4.80e-05
+época 1: train_loss=0.4239 dev_loss=0.1373 val_EM=5.90 val_BLEU=77.74 (1920s)
+  -> novo melhor checkpoint (critério loss)
+  época 2 passo 0/5835 loss=0.1501 lr=5.00e-05
+  época 2 passo 800/5835 loss=0.1547 lr=4.92e-05
+  época 2 passo 1600/5835 loss=0.1598 lr=4.85e-05
+  época 2 passo 2400/5835 loss=0.1765 lr=4.77e-05
+  época 2 passo 3200/5835 loss=0.1574 lr=4.70e-05
+  época 2 passo 4000/5835 loss=0.1581 lr=4.62e-05
+  época 2 passo 4800/5835 loss=0.1084 lr=4.54e-05
+  época 2 passo 5600/5835 loss=0.2002 lr=4.47e-05
+época 2: train_loss=0.1377 dev_loss=0.1239 val_EM=7.90 val_BLEU=77.97 (1915s)
+  -> novo melhor checkpoint (critério loss)
+  época 3 passo 0/5835 loss=0.1407 lr=4.44e-05
+  época 3 passo 800/5835 loss=0.1096 lr=4.37e-05
+  época 3 passo 1600/5835 loss=0.1409 lr=4.29e-05
+  época 3 passo 2400/5835 loss=0.1685 lr=4.22e-05
+  época 3 passo 3200/5835 loss=0.1003 lr=4.14e-05
+  época 3 passo 4000/5835 loss=0.1399 lr=4.06e-05
+  época 3 passo 4800/5835 loss=0.1141 lr=3.99e-05
+  época 3 passo 5600/5835 loss=0.1034 lr=3.91e-05
+época 3: train_loss=0.1195 dev_loss=0.1191 val_EM=11.60 val_BLEU=75.26 (1918s)
+  -> novo melhor checkpoint (critério loss)
+  época 4 passo 0/5835 loss=0.0874 lr=3.89e-05
+  época 4 passo 800/5835 loss=0.1165 lr=3.81e-05
+  época 4 passo 1600/5835 loss=0.1131 lr=3.74e-05
+  época 4 passo 2400/5835 loss=0.1449 lr=3.66e-05
+  época 4 passo 3200/5835 loss=0.0896 lr=3.58e-05
+  época 4 passo 4000/5835 loss=0.0508 lr=3.51e-05
+  época 4 passo 4800/5835 loss=0.1561 lr=3.43e-05
+  época 4 passo 5600/5835 loss=0.1191 lr=3.36e-05
+época 4: train_loss=0.1073 dev_loss=0.1180 val_EM=12.30 val_BLEU=73.95 (1944s)
+  -> novo melhor checkpoint (critério loss)
+parando após a época 4 (--stop_after)
+  gerando 16/5835
+  gerando 816/5835
+  gerando 1616/5835
+  gerando 2416/5835
+  gerando 3216/5835
+  gerando 4016/5835
+  gerando 4816/5835
+  gerando 5616/5835
+[teste e4_peso] beams=5 lp=1.0 BLEU=77.48 EM=17.96 len_ratio=1.03 unchanged_pct=11.88 (663s)
+checkpoint: /kaggle/working/results/best_e4_peso
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1793816117.024914     223 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['early_stopping']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+device=cuda gpu=Tesla T4 bf16=False max_src=130 max_tgt=120
+tamanhos: {'train': 46680, 'validation': 5835, 'test': 5835}
+carregando pesos de: Salesforce/codet5-base
+lote efetivo=32 (micro 8 x 4); 1459 atualizações/época; cronograma para 10 épocas = 14590 atualizações; lr inicial=0.00e+00
+  época 1 passo 0/5835 loss=6.2463 lr=0.00e+00
+  época 1 passo 800/5835 loss=0.2087 lr=6.85e-06
+  época 1 passo 1600/5835 loss=0.2527 lr=1.37e-05
+  época 1 passo 2400/5835 loss=0.2056 lr=2.06e-05
+  época 1 passo 3200/5835 loss=0.1235 lr=2.74e-05
+  época 1 passo 4000/5835 loss=0.1530 lr=3.43e-05
+  época 1 passo 4800/5835 loss=0.1455 lr=4.11e-05
+  época 1 passo 5600/5835 loss=0.0896 lr=4.80e-05
+época 1: train_loss=0.4203 dev_loss=0.1352 val_EM=8.10 val_BLEU=78.80 (1966s)
+  -> novo melhor checkpoint (critério loss)
+  época 2 passo 0/5835 loss=0.1572 lr=5.00e-05
+  época 2 passo 800/5835 loss=0.1655 lr=4.92e-05
+  época 2 passo 1600/5835 loss=0.1623 lr=4.85e-05
+  época 2 passo 2400/5835 loss=0.1606 lr=4.77e-05
+  época 2 passo 3200/5835 loss=0.1632 lr=4.70e-05
+  época 2 passo 4000/5835 loss=0.1600 lr=4.62e-05
+  época 2 passo 4800/5835 loss=0.1061 lr=4.54e-05
+  época 2 passo 5600/5835 loss=0.2013 lr=4.47e-05
+época 2: train_loss=0.1362 dev_loss=0.1222 val_EM=12.30 val_BLEU=79.42 (1966s)
+  -> novo melhor checkpoint (critério loss)
+  época 3 passo 0/5835 loss=0.1552 lr=4.44e-05
+  época 3 passo 800/5835 loss=0.1116 lr=4.37e-05
+  época 3 passo 1600/5835 loss=0.1447 lr=4.29e-05
+  época 3 passo 2400/5835 loss=0.1524 lr=4.22e-05
+  época 3 passo 3200/5835 loss=0.0877 lr=4.14e-05
+  época 3 passo 4000/5835 loss=0.1531 lr=4.06e-05
+  época 3 passo 4800/5835 loss=0.1112 lr=3.99e-05
+  época 3 passo 5600/5835 loss=0.0996 lr=3.91e-05
+época 3: train_loss=0.1181 dev_loss=0.1166 val_EM=13.20 val_BLEU=76.84 (1969s)
+  -> novo melhor checkpoint (critério loss)
+  época 4 passo 0/5835 loss=0.0925 lr=3.89e-05
+  época 4 passo 800/5835 loss=0.0960 lr=3.81e-05
+  época 4 passo 1600/5835 loss=0.1186 lr=3.74e-05
+  época 4 passo 2400/5835 loss=0.1424 lr=3.66e-05
+  época 4 passo 3200/5835 loss=0.0905 lr=3.58e-05
+  época 4 passo 4000/5835 loss=0.0454 lr=3.51e-05
+  época 4 passo 4800/5835 loss=0.1482 lr=3.43e-05
+  época 4 passo 5600/5835 loss=0.1153 lr=3.36e-05
+época 4: train_loss=0.1053 dev_loss=0.1146 val_EM=14.40 val_BLEU=76.83 (1968s)
+  -> novo melhor checkpoint (critério loss)
+parando após a época 4 (--stop_after)
+  gerando 16/5835
+  gerando 816/5835
+  gerando 1616/5835
+  gerando 2416/5835
+  gerando 3216/5835
+  gerando 4016/5835
+  gerando 4816/5835
+  gerando 5616/5835
+[teste e0_ctrl] beams=5 lp=1.0 BLEU=78.16 EM=19.76 len_ratio=0.98 unchanged_pct=13.52 (645s)
+checkpoint: /kaggle/working/results/best_e0_ctrl

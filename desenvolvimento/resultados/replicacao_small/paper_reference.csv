@@ -1,0 +1,3 @@
+task,BLEU,EM,copy_BLEU,copy_EM
+refine-small,77.43,21.61,78.06,0
+refine-small-codet5-small,76.23,19.06,78.06,0

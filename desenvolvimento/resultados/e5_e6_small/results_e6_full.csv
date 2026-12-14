@@ -1,0 +1,2 @@
+run,task,n_test,beams,length_penalty,BLEU,EM,len_ratio,unchanged_pct,copy_BLEU,copy_EM,gen_time_s,gpu,mode,model,init,epochs_run,sched_epochs,select,insert_weight,edit_plan,max_tgt,lr,lr_start_frac,batch_size,train_time_s,n_params,seed,limit,peak_gpu_mem_gb
+e6_full,refine-small,5835,5,1.0,75.04,21.82,0.9379,2.49,78.06,0.0,672.5,Tesla T4,train,Salesforce/codet5-base,pré-treino,10,10,em,1.0,0,120,5e-05,1.0,32,20757.1,222882048,1234,0,6.25

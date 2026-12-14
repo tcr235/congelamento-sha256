@@ -1,0 +1,8 @@
+config,metodo,val_EM,test_EM,ic95,p_vs_e5_edit,p_vs_e6_full,p_vs_e2_cont,oraculo_test
+A_todos_cand__juizes_escolhidos,"ESCOLHIDO NA VALIDAÇÃO: soma, e5_edit+e6_full",23.05,24.18,"[23.14, 25.30]",1.4e-05,1.7e-07,1.2e-07,64.13
+B_cand_E5E6__juizes_E5E6_soma,"FIXO: soma, e5_edit+e6_full",23.0,24.03,"[22.96, 25.16]",4.3e-05,4.9e-07,4.2e-07,57.63
+C_cand_E5E6__juizes_escolhidos,"ESCOLHIDO NA VALIDAÇÃO: soma, e5_edit+e6_full",23.0,24.03,"[22.96, 25.16]",4.3e-05,4.9e-07,4.2e-07,57.63
+D_cand_E5__juizes_E5E6_soma,"FIXO: soma, e5_edit+e6_full",23.05,23.41,"[22.35, 24.54]",0.0059,0.00061,0.00044,48.12
+E_cand_E6__juizes_E5E6_soma,"FIXO: soma, e5_edit+e6_full",22.7,23.77,"[22.69, 24.90]",0.00083,1.7e-06,3.2e-06,49.13
+F_cand_E5E6__juiz_E5_media,"FIXO: media, e5_edit",21.85,22.86,"[21.82, 23.98]",0.0017,0.05,0.041,57.63
+G_cand_E5E6__juiz_E6_soma,"FIXO: soma, e6_full",17.55,18.65,"[17.62, 19.66]",1.1e-11,1.7e-15,2.7e-12,57.63

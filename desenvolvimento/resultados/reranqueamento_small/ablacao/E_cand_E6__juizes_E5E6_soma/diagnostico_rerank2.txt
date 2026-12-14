@@ -1,0 +1,33 @@
+[valid] 2000 exemplos, 7 modelos, 10.0 candidatos/exemplo; notas faltando=0, notas infinitas=0
+[test] 5835 exemplos, 7 modelos, 10.0 candidatos/exemplo; notas faltando=0, notas infinitas=0
+modelos (juízes possíveis): ['e0', 'e0_ctrl', 'e2_cont', 'e3_small', 'e4_peso', 'e5_edit', 'e6_full'] | candidatos de: e6_full
+oráculo (referência entre os candidatos): val 48.65 | teste 49.13
+
+[diagnóstico] 'media' com todos os modelos na validação: EM 8.75 | comprimento escolhido/ref: mediana 1.08, p90 1.88 | escolhe cópia da entrada em 0.4%
+   e0         nota média: mín   -3.724  mediana  -0.590  máx -0.140  | nota da referência (quando presente): -0.608
+   e0_ctrl    nota média: mín   -4.278  mediana  -0.655  máx -0.148  | nota da referência (quando presente): -0.682
+   e2_cont    nota média: mín   -3.780  mediana  -0.663  máx -0.121  | nota da referência (quando presente): -0.677
+   e3_small   nota média: mín   -5.008  mediana  -0.634  máx -0.178  | nota da referência (quando presente): -0.651
+   e4_peso    nota média: mín   -4.150  mediana  -0.613  máx -0.160  | nota da referência (quando presente): -0.638
+   e5_edit    nota média: mín   -2.094  mediana  -0.086  máx -0.000  | nota da referência (quando presente): -0.035
+   e6_full    nota média: mín   -3.485  mediana  -0.600  máx -0.090  | nota da referência (quando presente): -0.618
+
+seleção na validação (cada linha: forma de juntar, proibir cópia, modelos, EM na validação):
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'fixo:e5_edit+e6_full', 'val_EM': np.float64(22.7)}
+
+FIXO: forma=soma proibir_cópia=False modelos=['e5_edit', 'e6_full'] (val EM 22.70)
+
+TESTE:
+   metodo=e0 sozinho (1º candidato do beam) | val_EM=18.9 | test_EM=20.96 | ic95=[19.91, 22.01] | p_vs_e5_edit=0.0064 | p_vs_e2_cont=0.027 | p_vs_e6_full=0.042
+   metodo=e0_ctrl sozinho (1º candidato do beam) | val_EM=19.1 | test_EM=19.59 | ic95=[18.54, 20.62] | p_vs_e5_edit=5.8e-08 | p_vs_e2_cont=2.7e-07 | p_vs_e6_full=8.9e-07
+   metodo=e2_cont sozinho (1º candidato do beam) | val_EM=20.8 | test_EM=21.83 | ic95=[20.74, 22.90] | p_vs_e5_edit=0.34 | p_vs_e2_cont=1 | p_vs_e6_full=0.96
+   metodo=e3_small sozinho (1º candidato do beam) | val_EM=17.7 | test_EM=18.97 | ic95=[17.98, 19.98] | p_vs_e5_edit=3.8e-12 | p_vs_e2_cont=1e-10 | p_vs_e6_full=7.5e-10
+   metodo=e4_peso sozinho (1º candidato do beam) | val_EM=17.15 | test_EM=18.11 | ic95=[17.16, 19.09] | p_vs_e5_edit=1.1e-15 | p_vs_e2_cont=5.8e-16 | p_vs_e6_full=5.2e-15
+   metodo=e5_edit sozinho (1º candidato do beam) | val_EM=21.5 | test_EM=22.33 | ic95=[21.23, 23.39] | p_vs_e5_edit=1 | p_vs_e2_cont=0.34 | p_vs_e6_full=0.38
+   metodo=e6_full sozinho (1º candidato do beam) | val_EM=21.5 | test_EM=21.87 | ic95=[20.86, 22.98] | p_vs_e5_edit=0.38 | p_vs_e2_cont=0.96 | p_vs_e6_full=1
+   metodo=media: todos os modelos | val_EM=8.75 | test_EM=10.83 | ic95=[10.08, 11.64] | p_vs_e5_edit=3.6e-79 | p_vs_e2_cont=8e-84 | p_vs_e6_full=1.6e-86
+   metodo=soma: todos os modelos | val_EM=20.75 | test_EM=21.95 | ic95=[20.89, 23.02] | p_vs_e5_edit=0.46 | p_vs_e2_cont=0.81 | p_vs_e6_full=0.87
+   metodo=z: todos os modelos | val_EM=10.3 | test_EM=12.0 | ic95=[11.17, 12.89] | p_vs_e5_edit=7.4e-67 | p_vs_e2_cont=6.4e-68 | p_vs_e6_full=4.2e-71
+   metodo=rank: todos os modelos | val_EM=8.9 | test_EM=10.52 | ic95=[9.73, 11.29] | p_vs_e5_edit=4.6e-83 | p_vs_e2_cont=8.5e-88 | p_vs_e6_full=7.3e-92
+   metodo=FIXO: soma, e5_edit+e6_full | val_EM=22.7 | test_EM=23.77 | ic95=[22.69, 24.90] | p_vs_e5_edit=0.00083 | p_vs_e2_cont=3.2e-06 | p_vs_e6_full=1.7e-06
+   metodo=oráculo | val_EM=48.65 | test_EM=49.13 | ic95=[47.87, 50.45] | p_vs_e5_edit=0 | p_vs_e2_cont=0 | p_vs_e6_full=0

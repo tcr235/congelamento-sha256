@@ -1,0 +1,12 @@
+{
+ "tarefa": "medium",
+ "n_treino": 52364,
+ "n_teste": 6545,
+ "hash_teste": "5448e4245ca3287a07030a948192299c888fa98b7d714bb6a78824eeb681d1cd",
+ "n_duplicata_entrada": 0,
+ "pct_duplicata_entrada": 0.0,
+ "n_duplicata_par": 0,
+ "pct_duplicata_par": 0.0,
+ "duplicata_entrada": [],
+ "duplicata_par": []
+}

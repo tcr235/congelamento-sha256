@@ -1,0 +1,33 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795383963.553077      67 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+saída em formato de edição ligada (max_tgt=400)
+device=cuda gpu=Tesla T4 bf16=False max_src=240 max_tgt=400
+Generating train split:   0%|          | 0/52364 [00:00<?, ? examples/s]Generating train split:   2%|▏         | 1000/52364 [00:00<00:05, 9913.41 examples/s]Generating train split: 100%|██████████| 52364/52364 [00:00<00:00, 331070.53 examples/s]
+Generating validation split:   0%|          | 0/6546 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 6546/6546 [00:00<00:00, 590259.36 examples/s]
+Generating test split:   0%|          | 0/6545 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 6545/6545 [00:00<00:00, 642506.19 examples/s]
+tamanhos: {'train': 52364, 'validation': 6546, 'test': 6545}
+[score e5m_edit valid] 2 arquivos, 16673 pares (16.7 candidatos/exemplo)
+  score 32/16673
+  score 6432/16673
+  score 12832/16673
+[score e5m_edit valid] pronto (457s)
+[score e5m_edit test] 2 arquivos, 109268 pares (16.7 candidatos/exemplo)
+  score 32/109268
+  score 6432/109268
+  score 12832/109268
+  score 19232/109268
+  score 25632/109268
+  score 32032/109268
+  score 38432/109268
+  score 44832/109268
+  score 51232/109268
+  score 57632/109268
+  score 64032/109268
+  score 70432/109268
+  score 76832/109268
+  score 83232/109268
+  score 89632/109268
+  score 96032/109268
+  score 102432/109268
+  score 108832/109268
+[score e5m_edit test] pronto (3020s)

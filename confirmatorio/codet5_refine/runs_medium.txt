@@ -1,0 +1,7 @@
+# RUN          TASK           EDIT  SEED  (confirmatório, família medium: H1m-H3m)
+e5m_s42        refine-medium  1     42
+e6m_s42        refine-medium  0     42
+e5m_s7         refine-medium  1     7
+e6m_s7         refine-medium  0     7
+e5m_s2026      refine-medium  1     2026
+e6m_s2026      refine-medium  0     2026

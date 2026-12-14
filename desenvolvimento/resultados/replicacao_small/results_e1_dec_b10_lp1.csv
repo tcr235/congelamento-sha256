@@ -1,0 +1,2 @@
+run,task,n_test,beams,length_penalty,BLEU,EM,len_ratio,unchanged_pct,copy_BLEU,copy_EM,gen_time_s,gpu,mode,ckpt,limit,chosen_on_val
+e1_dec_b10_lp1,refine-small,5835,10,1.0,75.58,20.96,0.9373,7.37,78.06,0.0,968.8,Tesla T4,sweep,results/best_refine-small,0,False

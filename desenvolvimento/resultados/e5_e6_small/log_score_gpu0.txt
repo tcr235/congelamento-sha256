@@ -1,0 +1,30 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795100714.356742      68 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+saída em formato de edição ligada (max_tgt=200)
+device=cuda gpu=Tesla T4 bf16=False max_src=130 max_tgt=200
+Generating train split:   0%|          | 0/46680 [00:00<?, ? examples/s]Generating train split: 100%|██████████| 46680/46680 [00:00<00:00, 377977.56 examples/s]Generating train split: 100%|██████████| 46680/46680 [00:00<00:00, 376956.57 examples/s]
+Generating validation split:   0%|          | 0/5835 [00:00<?, ? examples/s]Generating validation split: 100%|██████████| 5835/5835 [00:00<00:00, 908724.34 examples/s]
+Generating test split:   0%|          | 0/5835 [00:00<?, ? examples/s]Generating test split: 100%|██████████| 5835/5835 [00:00<00:00, 973847.59 examples/s]
+tamanhos: {'train': 46680, 'validation': 5835, 'test': 5835}
+[score e5_edit test] 7 arquivos, 162070 pares (27.8 candidatos/exemplo)
+  score 128/162070
+  score 25728/162070
+  score 51328/162070
+  score 76928/162070
+  score 102528/162070
+  score 128128/162070
+  score 153728/162070
+[score e5_edit test] pronto (2273s)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795103114.655474     184 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+device=cuda gpu=Tesla T4 bf16=False max_src=130 max_tgt=120
+tamanhos: {'train': 46680, 'validation': 5835, 'test': 5835}
+[score e6_full test] 7 arquivos, 162070 pares (27.8 candidatos/exemplo)
+  score 128/162070
+  score 25728/162070
+  score 51328/162070
+  score 76928/162070
+  score 102528/162070
+  score 128128/162070
+  score 153728/162070
+[score e6_full test] pronto (1566s)

@@ -1,0 +1,159 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795108314.236117     221 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+device=cuda gpu=Tesla T4 bf16=False max_src=240 max_tgt=240
+tamanhos: {'train': 52364, 'validation': 6546, 'test': 6545}
+carregando pesos de: Salesforce/codet5-base
+lote efetivo=32 (micro 4 x 8); 1637 atualizações/época; cronograma para 8 épocas = 13096 atualizações; lr inicial=0.00e+00
+  época 1 passo 0/13091 loss=7.8724 lr=0.00e+00
+  época 1 passo 800/13091 loss=0.5482 lr=3.82e-06
+  época 1 passo 1600/13091 loss=0.1258 lr=7.64e-06
+  época 1 passo 2400/13091 loss=0.1295 lr=1.15e-05
+  época 1 passo 3200/13091 loss=0.0933 lr=1.53e-05
+  época 1 passo 4000/13091 loss=0.1815 lr=1.91e-05
+  época 1 passo 4800/13091 loss=0.0891 lr=2.29e-05
+  época 1 passo 5600/13091 loss=0.1610 lr=2.67e-05
+  época 1 passo 6400/13091 loss=0.0788 lr=3.06e-05
+  época 1 passo 7200/13091 loss=0.0444 lr=3.44e-05
+  época 1 passo 8000/13091 loss=0.1068 lr=3.82e-05
+  época 1 passo 8800/13091 loss=0.0495 lr=4.20e-05
+  época 1 passo 9600/13091 loss=0.0444 lr=4.58e-05
+  época 1 passo 10400/13091 loss=0.1805 lr=4.97e-05
+  época 1 passo 11200/13091 loss=0.0841 lr=4.96e-05
+  época 1 passo 12000/13091 loss=0.0743 lr=4.92e-05
+  época 1 passo 12800/13091 loss=0.0820 lr=4.88e-05
+The following generation flags are not valid and may be ignored: ['early_stopping']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+época 1: train_loss=0.3499 dev_loss=0.0823 val_EM=3.50 val_BLEU=91.24 (4494s)
+  -> novo melhor checkpoint (critério em)
+  época 2 passo 0/13091 loss=0.0943 lr=4.86e-05
+  época 2 passo 800/13091 loss=0.0523 lr=4.82e-05
+  época 2 passo 1600/13091 loss=0.0743 lr=4.78e-05
+  época 2 passo 2400/13091 loss=0.0822 lr=4.73e-05
+  época 2 passo 3200/13091 loss=0.1199 lr=4.69e-05
+  época 2 passo 4000/13091 loss=0.0664 lr=4.65e-05
+  época 2 passo 4800/13091 loss=0.0759 lr=4.61e-05
+  época 2 passo 5600/13091 loss=0.1433 lr=4.56e-05
+  época 2 passo 6400/13091 loss=0.0532 lr=4.52e-05
+  época 2 passo 7200/13091 loss=0.1741 lr=4.48e-05
+  época 2 passo 8000/13091 loss=0.0497 lr=4.44e-05
+  época 2 passo 8800/13091 loss=0.0887 lr=4.39e-05
+  época 2 passo 9600/13091 loss=0.0939 lr=4.35e-05
+  época 2 passo 10400/13091 loss=0.0645 lr=4.31e-05
+  época 2 passo 11200/13091 loss=0.1039 lr=4.27e-05
+  época 2 passo 12000/13091 loss=0.1037 lr=4.22e-05
+  época 2 passo 12800/13091 loss=0.1182 lr=4.18e-05
+época 2: train_loss=0.0838 dev_loss=0.0760 val_EM=3.50 val_BLEU=91.16 (4489s)
+  -> novo melhor checkpoint (critério em)
+  época 3 passo 0/13091 loss=0.0681 lr=4.17e-05
+  época 3 passo 800/13091 loss=0.0662 lr=4.12e-05
+  época 3 passo 1600/13091 loss=0.0367 lr=4.08e-05
+  época 3 passo 2400/13091 loss=0.0547 lr=4.04e-05
+  época 3 passo 3200/13091 loss=0.0712 lr=4.00e-05
+  época 3 passo 4000/13091 loss=0.0855 lr=3.95e-05
+  época 3 passo 4800/13091 loss=0.0623 lr=3.91e-05
+  época 3 passo 5600/13091 loss=0.1031 lr=3.87e-05
+  época 3 passo 6400/13091 loss=0.0941 lr=3.83e-05
+  época 3 passo 7200/13091 loss=0.0528 lr=3.78e-05
+  época 3 passo 8000/13091 loss=0.0793 lr=3.74e-05
+  época 3 passo 8800/13091 loss=0.0735 lr=3.70e-05
+  época 3 passo 9600/13091 loss=0.0610 lr=3.66e-05
+  época 3 passo 10400/13091 loss=0.0601 lr=3.61e-05
+  época 3 passo 11200/13091 loss=0.0646 lr=3.57e-05
+  época 3 passo 12000/13091 loss=0.0805 lr=3.53e-05
+  época 3 passo 12800/13091 loss=0.0861 lr=3.49e-05
+época 3: train_loss=0.0734 dev_loss=0.0712 val_EM=5.60 val_BLEU=91.37 (4473s)
+  -> novo melhor checkpoint (critério em)
+  época 4 passo 0/13091 loss=0.0628 lr=3.47e-05
+  época 4 passo 800/13091 loss=0.0576 lr=3.43e-05
+  época 4 passo 1600/13091 loss=0.0541 lr=3.39e-05
+  época 4 passo 2400/13091 loss=0.2070 lr=3.34e-05
+  época 4 passo 3200/13091 loss=0.0613 lr=3.30e-05
+  época 4 passo 4000/13091 loss=0.0910 lr=3.26e-05
+  época 4 passo 4800/13091 loss=0.0475 lr=3.22e-05
+  época 4 passo 5600/13091 loss=0.0425 lr=3.18e-05
+  época 4 passo 6400/13091 loss=0.0639 lr=3.13e-05
+  época 4 passo 7200/13091 loss=0.1297 lr=3.09e-05
+  época 4 passo 8000/13091 loss=0.1086 lr=3.05e-05
+  época 4 passo 8800/13091 loss=0.0717 lr=3.01e-05
+  época 4 passo 9600/13091 loss=0.1416 lr=2.96e-05
+  época 4 passo 10400/13091 loss=0.0645 lr=2.92e-05
+  época 4 passo 11200/13091 loss=0.0943 lr=2.88e-05
+  época 4 passo 12000/13091 loss=0.0719 lr=2.84e-05
+  época 4 passo 12800/13091 loss=0.0456 lr=2.79e-05
+época 4: train_loss=0.0660 dev_loss=0.0695 val_EM=7.00 val_BLEU=91.31 (4497s)
+  -> novo melhor checkpoint (critério em)
+  época 5 passo 0/13091 loss=0.0360 lr=2.78e-05
+  época 5 passo 800/13091 loss=0.0760 lr=2.74e-05
+  época 5 passo 1600/13091 loss=0.0453 lr=2.69e-05
+  época 5 passo 2400/13091 loss=0.0665 lr=2.65e-05
+  época 5 passo 3200/13091 loss=0.0634 lr=2.61e-05
+  época 5 passo 4000/13091 loss=0.0413 lr=2.57e-05
+  época 5 passo 4800/13091 loss=0.0735 lr=2.52e-05
+  época 5 passo 5600/13091 loss=0.0649 lr=2.48e-05
+  época 5 passo 6400/13091 loss=0.0416 lr=2.44e-05
+  época 5 passo 7200/13091 loss=0.0665 lr=2.40e-05
+  época 5 passo 8000/13091 loss=0.0371 lr=2.35e-05
+  época 5 passo 8800/13091 loss=0.0822 lr=2.31e-05
+  época 5 passo 9600/13091 loss=0.0354 lr=2.27e-05
+  época 5 passo 10400/13091 loss=0.0467 lr=2.23e-05
+  época 5 passo 11200/13091 loss=0.0901 lr=2.18e-05
+  época 5 passo 12000/13091 loss=0.0536 lr=2.14e-05
+  época 5 passo 12800/13091 loss=0.0547 lr=2.10e-05
+época 5: train_loss=0.0596 dev_loss=0.0697 val_EM=7.90 val_BLEU=90.98 (4489s)
+  -> novo melhor checkpoint (critério em)
+  época 6 passo 0/13091 loss=0.0620 lr=2.08e-05
+  época 6 passo 800/13091 loss=0.0658 lr=2.04e-05
+  época 6 passo 1600/13091 loss=0.0369 lr=2.00e-05
+  época 6 passo 2400/13091 loss=0.0378 lr=1.96e-05
+  época 6 passo 3200/13091 loss=0.0486 lr=1.91e-05
+  época 6 passo 4000/13091 loss=0.0580 lr=1.87e-05
+  época 6 passo 4800/13091 loss=0.0532 lr=1.83e-05
+  época 6 passo 5600/13091 loss=0.0695 lr=1.79e-05
+  época 6 passo 6400/13091 loss=0.0508 lr=1.74e-05
+  época 6 passo 7200/13091 loss=0.0444 lr=1.70e-05
+  época 6 passo 8000/13091 loss=0.0469 lr=1.66e-05
+  época 6 passo 8800/13091 loss=0.0526 lr=1.62e-05
+  época 6 passo 9600/13091 loss=0.0385 lr=1.57e-05
+  época 6 passo 10400/13091 loss=0.0291 lr=1.53e-05
+  época 6 passo 11200/13091 loss=0.0432 lr=1.49e-05
+  época 6 passo 12000/13091 loss=0.0461 lr=1.45e-05
+  época 6 passo 12800/13091 loss=0.0795 lr=1.40e-05
+época 6: train_loss=0.0544 dev_loss=0.0699 val_EM=7.60 val_BLEU=91.10 (4497s)
+  época 7 passo 0/13091 loss=0.0458 lr=1.39e-05
+  época 7 passo 800/13091 loss=0.0397 lr=1.35e-05
+  época 7 passo 1600/13091 loss=0.0534 lr=1.30e-05
+  época 7 passo 2400/13091 loss=0.0382 lr=1.26e-05
+  época 7 passo 3200/13091 loss=0.0592 lr=1.22e-05
+  época 7 passo 4000/13091 loss=0.0388 lr=1.18e-05
+  época 7 passo 4800/13091 loss=0.0446 lr=1.13e-05
+  época 7 passo 5600/13091 loss=0.0794 lr=1.09e-05
+  época 7 passo 6400/13091 loss=0.0444 lr=1.05e-05
+  época 7 passo 7200/13091 loss=0.0341 lr=1.01e-05
+  época 7 passo 8000/13091 loss=0.0367 lr=9.65e-06
+  época 7 passo 8800/13091 loss=0.0531 lr=9.22e-06
+  época 7 passo 9600/13091 loss=0.0446 lr=8.80e-06
+  época 7 passo 10400/13091 loss=0.0375 lr=8.37e-06
+  época 7 passo 11200/13091 loss=0.0356 lr=7.95e-06
+  época 7 passo 12000/13091 loss=0.0358 lr=7.53e-06
+  época 7 passo 12800/13091 loss=0.0549 lr=7.10e-06
+época 7: train_loss=0.0503 dev_loss=0.0706 val_EM=9.00 val_BLEU=90.80 (4493s)
+  -> novo melhor checkpoint (critério em)
+orçamento de tempo atingido; seguindo para o teste com o melhor checkpoint
+  gerando 8/6545
+  gerando 408/6545
+  gerando 808/6545
+  gerando 1208/6545
+  gerando 1608/6545
+  gerando 2008/6545
+  gerando 2408/6545
+  gerando 2808/6545
+  gerando 3208/6545
+  gerando 3608/6545
+  gerando 4008/6545
+  gerando 4408/6545
+  gerando 4808/6545
+  gerando 5208/6545
+  gerando 5608/6545
+  gerando 6008/6545
+  gerando 6408/6545
+[teste e6m_full] beams=5 lp=1.0 BLEU=88.77 EM=11.21 len_ratio=0.97 unchanged_pct=41.04 (2686s)
+checkpoint: /kaggle/working/results/best_e6m_full

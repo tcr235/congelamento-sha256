@@ -1,0 +1,2 @@
+run,task,n_test,beams,length_penalty,BLEU,EM,len_ratio,unchanged_pct,copy_BLEU,copy_EM,gen_time_s,gpu,mode,ckpt,limit
+e2_cont_b5_lp1,refine-small,5835,5,1.0,75.2,21.51,0.9348,3.34,78.06,0.0,702.5,Tesla T4,test,results/best_e2_cont,0

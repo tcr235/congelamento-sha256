@@ -1,0 +1,92 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795146799.469779      69 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+saída em formato de edição ligada (max_tgt=400)
+device=cuda gpu=Tesla T4 bf16=False max_src=240 max_tgt=400
+tamanhos: {'train': 52364, 'validation': 6546, 'test': 6545}
+carregando pesos de: /kaggle/working/results/last_e5m_edit (retomando)
+lote efetivo=32 (micro 4 x 8); 1637 atualizações/época; cronograma para 8 épocas = 13096 atualizações; lr inicial=0.00e+00
+retomando da época 7 (melhor até agora=[9.6, -0.07369007861080644], sem melhora há 0)
+  época 7 passo 0/13091 loss=0.0634 lr=1.39e-05
+  época 7 passo 800/13091 loss=0.0705 lr=1.35e-05
+  época 7 passo 1600/13091 loss=0.0673 lr=1.30e-05
+  época 7 passo 2400/13091 loss=0.0727 lr=1.26e-05
+  época 7 passo 3200/13091 loss=0.0724 lr=1.22e-05
+  época 7 passo 4000/13091 loss=0.0813 lr=1.18e-05
+  época 7 passo 4800/13091 loss=0.0584 lr=1.13e-05
+  época 7 passo 5600/13091 loss=0.1115 lr=1.09e-05
+  época 7 passo 6400/13091 loss=0.0523 lr=1.05e-05
+  época 7 passo 7200/13091 loss=0.0523 lr=1.01e-05
+  época 7 passo 8000/13091 loss=0.0565 lr=9.65e-06
+  época 7 passo 8800/13091 loss=0.0768 lr=9.22e-06
+  época 7 passo 9600/13091 loss=0.0511 lr=8.80e-06
+  época 7 passo 10400/13091 loss=0.0358 lr=8.37e-06
+  época 7 passo 11200/13091 loss=0.0487 lr=7.95e-06
+  época 7 passo 12000/13091 loss=0.0455 lr=7.53e-06
+  época 7 passo 12800/13091 loss=0.0600 lr=7.10e-06
+The following generation flags are not valid and may be ignored: ['early_stopping']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+época 7: train_loss=0.0631 dev_loss=0.0730 val_EM=9.20 val_BLEU=86.71 (4895s)
+  época 8 passo 0/13091 loss=0.1141 lr=6.94e-06
+  época 8 passo 800/13091 loss=0.0510 lr=6.52e-06
+  época 8 passo 1600/13091 loss=0.1186 lr=6.10e-06
+  época 8 passo 2400/13091 loss=0.0458 lr=5.67e-06
+  época 8 passo 3200/13091 loss=0.0394 lr=5.25e-06
+  época 8 passo 4000/13091 loss=0.0710 lr=4.82e-06
+  época 8 passo 4800/13091 loss=0.0545 lr=4.40e-06
+  época 8 passo 5600/13091 loss=0.0464 lr=3.97e-06
+  época 8 passo 6400/13091 loss=0.0658 lr=3.55e-06
+  época 8 passo 7200/13091 loss=0.0660 lr=3.13e-06
+  época 8 passo 8000/13091 loss=0.0216 lr=2.70e-06
+  época 8 passo 8800/13091 loss=0.0632 lr=2.28e-06
+  época 8 passo 9600/13091 loss=0.0716 lr=1.85e-06
+  época 8 passo 10400/13091 loss=0.0815 lr=1.43e-06
+  época 8 passo 11200/13091 loss=0.0258 lr=1.01e-06
+  época 8 passo 12000/13091 loss=0.0324 lr=5.81e-07
+  época 8 passo 12800/13091 loss=0.0445 lr=1.57e-07
+época 8: train_loss=0.0602 dev_loss=0.0730 val_EM=9.90 val_BLEU=86.85 (4899s)
+  -> novo melhor checkpoint (critério em)
+  gerando 8/6545
+  gerando 408/6545
+  gerando 808/6545
+  gerando 1208/6545
+  gerando 1608/6545
+  gerando 2008/6545
+  gerando 2408/6545
+  gerando 2808/6545
+  gerando 3208/6545
+  gerando 3608/6545
+  gerando 4008/6545
+  gerando 4408/6545
+  gerando 4808/6545
+  gerando 5208/6545
+  gerando 5608/6545
+  gerando 6008/6545
+  gerando 6408/6545
+[teste e5m_edit] beams=5 lp=1.0 BLEU=85.77 EM=12.86 len_ratio=0.94 unchanged_pct=0.69 (3385s)
+checkpoint: /kaggle/working/results/best_e5m_edit
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795160018.722029     181 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+saída em formato de edição ligada (max_tgt=400)
+device=cuda gpu=Tesla T4 bf16=False max_src=240 max_tgt=400
+tamanhos: {'train': 52364, 'validation': 6546, 'test': 6545}
+  nbest 8/1000
+  nbest 408/1000
+  nbest 808/1000
+[nbest e5m_edit valid] top-1 BLEU=85.91 EM=12.80 len_ratio=0.94 unchanged_pct=0.80 | referência entre os 10 candidatos: 26.30% (780s)
+  nbest 8/6545
+  nbest 408/6545
+  nbest 808/6545
+  nbest 1208/6545
+  nbest 1608/6545
+  nbest 2008/6545
+  nbest 2408/6545
+  nbest 2808/6545
+  nbest 3208/6545
+  nbest 3608/6545
+  nbest 4008/6545
+  nbest 4408/6545
+  nbest 4808/6545
+  nbest 5208/6545
+  nbest 5608/6545
+  nbest 6008/6545
+  nbest 6408/6545
+[nbest e5m_edit test] top-1 BLEU=85.77 EM=12.80 len_ratio=0.94 unchanged_pct=0.64 | referência entre os 10 candidatos: 28.50% (4940s)

@@ -1,0 +1,22 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795100714.356739      69 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+device=cuda gpu=Tesla T4 bf16=False max_src=130 max_tgt=120
+tamanhos: {'train': 46680, 'validation': 5835, 'test': 5835}
+[score e4_peso test] 7 arquivos, 162070 pares (27.8 candidatos/exemplo)
+  score 128/162070
+  score 25728/162070
+  score 51328/162070
+  score 76928/162070
+  score 102528/162070
+  score 128128/162070
+  score 153728/162070
+[score e4_peso test] pronto (1881s)
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795102699.216580     156 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+device=cuda gpu=Tesla T4 bf16=False max_src=130 max_tgt=120
+tamanhos: {'train': 46680, 'validation': 5835, 'test': 5835}
+[score e6_full valid] 7 arquivos, 55679 pares (27.8 candidatos/exemplo)
+  score 128/55679
+  score 25728/55679
+  score 51328/55679
+[score e6_full valid] pronto (641s)

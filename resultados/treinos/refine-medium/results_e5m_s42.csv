@@ -1,0 +1,2 @@
+run,task,n_test,beams,length_penalty,BLEU,EM,len_ratio,unchanged_pct,copy_BLEU,copy_EM,gen_time_s,gpu,mode,model,init,epochs_run,sched_epochs,select,insert_weight,edit_plan,max_tgt,lr,lr_start_frac,batch_size,warmup,grad_accum,bf16,train_time_s,n_params,seed,limit,peak_gpu_mem_gb
+e5m_s42,refine-medium,6545,5,1.0,85.93,14.1,0.951,1.07,90.91,0.0,2028.9,NVIDIA GeForce RTX 3090,train,Salesforce/codet5-base,pré-treino,25,50,em,1.0,1,400,5e-05,1.0,32,1000,8,True,34504.4,222882048,42,0,7.25

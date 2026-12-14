@@ -1,0 +1,331 @@
+\documentclass[conference]{IEEEtran}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[brazil]{babel}
+\usepackage{cite}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{multirow}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning}
+\usepackage{url}
+
+\setlength{\emergencystretch}{2em}
+% \pend{...} marca o que ainda depende de algo a fazer (verificação do autor e link do repositório).
+% Antes de entregar, busque por \pend e substitua todos.
+\newcommand{\pend}[1]{\textbf{[#1]}}
+
+\begin{document}
+
+\title{Planos de Edição e Reranqueamento por Dois Juízes\\para Refinamento Automático de Código com CodeT5}
+
+\author{\IEEEauthorblockN{Thiago Conte Rocha}
+\IEEEauthorblockA{Centro de Informática -- Universidade Federal de Pernambuco (UFPE)\\
+Recife, Brasil -- tcr2@cin.ufpe.br}}
+
+\maketitle
+
+\begin{abstract}
+Modelos pré-treinados para código, como o CodeT5, corrigem exatamente cerca de um em cada cinco defeitos do \emph{benchmark} de refinamento do CodeXGLUE, reescrevendo o método inteiro token a token, embora só uma pequena parte dele mude. Uma replicação do CodeT5-base (21,51\% de acerto exato, contra 21,61\% no artigo original) mostrou que o modelo erra sobretudo ao localizar e escrever a edição, e que tende a apagar código ou a devolver a entrada inalterada. Este trabalho propõe (i) treinar o modelo para gerar um \emph{plano de edição} explícito antes do código corrigido e (ii) reranquear os candidatos de um modelo com plano e de um modelo de saída normal pela soma das log-probabilidades dos dois. A avaliação final seguiu um protocolo pré-registrado, com hipóteses, testes e código de análise fixados antes dos experimentos, três sementes novas e o regime de treino do artigo. O reranqueamento alcançou 24,87\% de acerto exato no conjunto \emph{small} e 17,79\% no \emph{medium}, 3,3 e 3,8 pontos acima do artigo, e o plano de edição superou um controle com o mesmo orçamento nos dois conjuntos (+1,6 e +0,7 ponto), quase eliminando as saídas que copiam a entrada. Duas hipóteses não se confirmaram: dois modelos com plano de edição como juízes chegam perto do reranqueamento com formatos diferentes, de modo que o ganho vem principalmente de combinar juízes, e um reranqueador treinado não superou a soma das notas.
+\end{abstract}
+
+%==============================================================
+\section{Introdução}
+\label{sec:intro}
+
+O refinamento automático de código consiste em receber um método com defeito e gerar o método corrigido. No \emph{benchmark} do CodeXGLUE~\cite{lu2021codexglue}, construído a partir de \emph{commits} de correção de bugs~\cite{tufano2019bugfix}, o CodeT5-base~\cite{wang2021codet5} acerta exatamente 21,61\% das correções no conjunto \emph{small} e 13,96\% no \emph{medium}. Entrada e saída diferem em poucos tokens, e por isso um ``modelo'' que apenas copia a entrada já obtém BLEU-4 de 78,06 no \emph{small}, acima do próprio CodeT5 (77,43), com zero acertos. Por esse motivo o artigo do CodeT5 adota o acerto exato (EM) como métrica principal do refinamento, e este trabalho segue a mesma escolha.
+
+A replicação do CodeT5-base feita neste projeto mostrou de onde vêm os erros: o modelo acerta 35,5\% das correções que só removem código e 6,9\% das que exigem inserir código, produz remoções com mais frequência do que deveria e, em parte dos casos, devolve a entrada sem alteração. A hipótese deste trabalho é que essas falhas decorrem de o modelo reescrever o método inteiro: a maior parte da saída é cópia, fácil de acertar, e a decisão difícil, \emph{onde} e \emph{como} editar, fica diluída nela.
+
+Duas mudanças atacam esse problema sem alterar a arquitetura nem a perda. A primeira é o \textbf{plano de edição}: o alvo do ajuste fino passa a ser a lista de operações que transformam a entrada na saída, seguida do código corrigido. A segunda é o \textbf{reranqueamento por dois juízes}: um modelo com plano de edição e um modelo de saída normal geram candidatos, e cada candidato recebe a soma das log-probabilidades atribuídas pelos dois.
+
+As duas mudanças foram desenvolvidas com uma única semente e com consultas ao conjunto de teste, e a repetição da replicação com outra ordem dos dados variou 0,84 ponto de EM, a mesma ordem de grandeza dos ganhos medidos. Por isso, a avaliação final separa resultados de desenvolvimento e confirmatórios: hipóteses, testes, regras de decisão e o código de análise foram registrados e congelados antes dos experimentos finais~\cite{nosek2018preregistration}, que usam três sementes nunca vistas.
+
+As contribuições são:
+\begin{itemize}
+  \item uma replicação do CodeT5-base e do CodeT5-small no refinamento que chega a 0,10 e 0,26 ponto de EM do artigo, com a decomposição da diferença original;
+  \item a formulação do refinamento com plano de edição e um reranqueamento com dois juízes, que supera o artigo em 3,3 e 3,8 pontos de EM nos conjuntos \emph{small} e \emph{medium};
+  \item uma avaliação confirmatória pré-registrada, com três sementes, correção para comparações múltiplas, análises de robustez e análise qualitativa cega, que confirma três hipóteses e refuta duas, inclusive uma conclusão tirada no desenvolvimento.
+\end{itemize}
+
+%==============================================================
+\section{Trabalhos relacionados}
+\label{sec:relacionados}
+
+\textbf{Modelos pré-treinados para código.} O CodeT5~\cite{wang2021codet5} é um modelo codificador-decodificador baseado no T5~\cite{raffel2020t5}, pré-treinado com objetivos cientes de identificadores. No refinamento do CodeXGLUE~\cite{lu2021codexglue}, com os conjuntos de Tufano \emph{et al.}~\cite{tufano2019bugfix}, supera modelos apenas codificadores e o PLBART. Este trabalho parte do ajuste fino do CodeT5-base, sem alterar o pré-treino.
+
+\textbf{Representações de edição.} Gerar a edição em vez do código completo é uma ideia recorrente. O CODIT~\cite{chakraborty2022codit} modela edições sobre árvores sintáticas; Panthaplackel \emph{et al.}~\cite{panthaplackel2020comments} representam mudanças de código como sequências de edição para atualizar comentários; e o CoditT5~\cite{zhang2022coditt5} pré-treina um modelo para gerar um plano de edição seguido da saída, formato que inspira o plano usado aqui. Diferentemente do CoditT5, este trabalho não altera o pré-treino: o plano entra só no ajuste fino, e o foco está em como combiná-lo com um modelo de saída normal.
+
+\textbf{Reranqueamento.} Reordenar uma lista de candidatos com um modelo diferente do que os gerou é uma técnica clássica em tradução automática~\cite{shen2004reranking,yee2019noisychannel}. Na geração de código, o Coder-Reviewer~\cite{zhang2023coderreviewer} combina a probabilidade do código dada a instrução com a da instrução dado o código. A Eq.~\ref{eq:rerank} é um produto de especialistas~\cite{hinton2002poe} em que os dois especialistas modelam a mesma distribuição condicional com formatos de saída diferentes.
+
+\textbf{Rigor na avaliação.} Diferenças pequenas entre sistemas exigem testes de significância pareados~\cite{koehn2004significance,dror2018hitchhiker}, e a variação entre execuções de treino pode ser comparável aos efeitos medidos~\cite{bouthillier2021variance}. O pré-registro~\cite{nosek2018preregistration}, comum em outras ciências, fixa hipóteses e análises antes dos dados para separar resultados confirmatórios de exploratórios.
+
+%==============================================================
+\section{Método}
+\label{sec:metodo}
+
+\subsection{Modelo base}
+Dado um método com defeito $x=(x_1,\dots,x_n)$, o CodeT5 gera o método corrigido $y=(y_1,\dots,y_m)$ token a token, e o ajuste fino minimiza a entropia cruzada
+\begin{equation}
+\mathcal{L}(\theta) = -\frac{1}{\sum_i w_i\, m_i}\sum_{i}\, w_i \sum_{t=1}^{m_i} \log p_\theta\!\left(y^{(i)}_t \mid y^{(i)}_{<t},\, x^{(i)}\right),
+\label{eq:loss}
+\end{equation}
+em que $i$ percorre os exemplos do lote, $m_i$ é o comprimento da saída do exemplo $i$ e $w_i$ é o seu peso ($w_i=1$ em todos os experimentos, exceto o E4). Na inferência usa-se \emph{beam search}.
+
+\subsection{Plano de edição}
+\label{sec:plano}
+O alvo do ajuste fino passa a ser $y' = \textit{plano}(x,y)\ \texttt{<code>}\ y$. O plano lista as operações que transformam $x$ em $y$, obtidas pelo alinhamento de tokens das duas sequências: \texttt{<del>}~$a$~\texttt{<end>} (apagar $a$), \texttt{<ins>}~$b$~\texttt{<end>} (inserir $b$) e \texttt{<rep>}~$a$~\texttt{<by>}~$b$~\texttt{<end>} (trocar $a$ por $b$). Para trocar \texttt{>} por \texttt{>=}, por exemplo, o alvo começa com \texttt{<rep> > <by> >= <end> <code>}. O modelo, a perda e a decodificação não mudam; na avaliação, só conta o código depois de \texttt{<code>}. Declarar a edição antes de escrever concentra a decisão difícil no início da saída e torna ``não editar'' uma escolha explícita: devolver a entrada inalterada exige gerar um plano vazio.
+
+\subsection{Reranqueamento por dois juízes}
+\label{sec:rerank}
+Um modelo com plano de edição e um modelo de saída normal, treinados com o mesmo orçamento, geram cada um seus $K=10$ melhores candidatos. Os candidatos são unidos, e cada modelo $m$ atribui a cada candidato $c$ a log-probabilidade total de gerá-lo, $\log p_m(c\mid x)=\sum_t \log p_m(c_t\mid c_{<t},x)$; para o modelo com plano, é a probabilidade de gerar o plano canônico de $c$ seguido de $c$. O candidato escolhido é
+\begin{equation}
+\hat{y} = \arg\max_{c}\ \big[\log p_{\text{edição}}(c\mid x) + \log p_{\text{normal}}(c\mid x)\big].
+\label{eq:rerank}
+\end{equation}
+A soma exige que os dois modelos concordem: o modelo com plano julga se a edição faz sentido, e o de saída normal, se o método resultante é plausível (Fig.~\ref{fig:metodo}). A log-probabilidade é a \emph{total}, e não a média por token: com a média, os tokens copiados, quase de graça, diluem o custo dos poucos tokens difíceis, e candidatos longos que mantêm o código original e acrescentam tokens passam a vencer.
+
+\begin{figure}[t]
+\centering
+\resizebox{\columnwidth}{!}{%
+\begin{tikzpicture}[
+  box/.style={draw, rounded corners=2pt, align=center, minimum height=8mm, font=\scriptsize},
+  arr/.style={-{Stealth[length=2mm]}, thick}]
+  \node[box] (x) at (0,0) {Método com\\defeito $x$};
+  \node[box] (e5) at (2.3,0.75) {CodeT5 com\\plano de edição};
+  \node[box] (e6) at (2.3,-0.75) {CodeT5 de\\saída normal};
+  \node[box] (c5) at (4.5,0.75) {10 candidatos};
+  \node[box] (c6) at (4.5,-0.75) {10 candidatos};
+  \node[box] (un) at (6.5,0) {União dos\\candidatos};
+  \node[box] (sc) at (8.9,0) {Nota = $\log p_{\text{edição}}$\\$+\ \log p_{\text{normal}}$};
+  \node[box] (y) at (11.3,0) {Melhor\\candidato $\hat y$};
+  \draw[arr] (x) -- (e5); \draw[arr] (x) -- (e6);
+  \draw[arr] (e5) -- (c5); \draw[arr] (e6) -- (c6);
+  \draw[arr] (c5) -- (un); \draw[arr] (c6) -- (un);
+  \draw[arr] (un) -- (sc); \draw[arr] (sc) -- (y);
+  \draw[arr, dashed] (e5.north) -- ++(0,0.3) -| node[pos=0.25, above, font=\tiny]{juiz} (sc.north);
+  \draw[arr, dashed] (e6.south) -- ++(0,-0.3) -| node[pos=0.25, below, font=\tiny]{juiz} (sc.south);
+\end{tikzpicture}}
+\caption{Método proposto. Cada modelo gera seus 10 melhores candidatos; os dois pontuam a união, e vence o candidato de maior soma das log-probabilidades (Eq.~\ref{eq:rerank}).}
+\label{fig:metodo}
+\end{figure}
+
+\subsection{Reranqueador treinado}
+\label{sec:treinado}
+Como a referência está entre os candidatos em 57,6\% dos casos do \emph{small} e a Eq.~\ref{eq:rerank} acerta 24,0\%, testa-se também um critério aprendido: uma regressão logística com penalidade L2 sobre 15 variáveis de cada candidato, a saber: as log-probabilidades total e média de cada juiz, a posição do candidato no \emph{beam} de cada modelo, a presença nas duas listas, o tamanho relativo à entrada, se o candidato é idêntico à entrada, o tipo de edição (remoção, substituição, inserção ou mista) e a consistência entre o plano gerado e o código gerado. O modelo é ajustado na validação, com a regularização escolhida por validação cruzada agrupada por exemplo, e aplicado ao teste uma única vez.
+
+%==============================================================
+\section{Configuração experimental}
+\label{sec:config}
+
+\subsection{Dados}
+Usam-se os subconjuntos \emph{small} (métodos de menos de 50 tokens; 46.680 / 5.835 / 5.835 pares de treino, validação e teste) e \emph{medium} (50 a 100 tokens; 52.364 / 6.546 / 6.545) do refinamento do CodeXGLUE, com as partições oficiais e identificadores abstraídos (\texttt{VAR\_1}, \texttt{METHOD\_2}). Os limites são de 130 subpalavras na entrada e 120 na saída no \emph{small} (200 com plano de edição) e de 240 e 240 no \emph{medium} (400 com plano), como no script oficial. Nenhum exemplo de teste tem entrada idêntica a algum exemplo de treino ou de validação, nem mesmo ignorando os espaços, nos dois conjuntos; os resultados não refletem memorização de exemplos de teste.
+
+\subsection{Treino}
+A Tabela~\ref{tab:regime} compara o regime do script oficial do CodeT5\footnote{\url{https://github.com/salesforce/CodeT5}, arquivos \texttt{sh/run\_exp.py} e \texttt{run\_gen.py}. O artigo informa apenas que os hiperparâmetros foram escolhidos por busca em grade.} com os deste trabalho. A fase de desenvolvimento rodou em GPUs T4 com orçamento reduzido; a confirmatória rodou no cluster Apuana do CIn/UFPE, no regime de até 50 épocas do artigo. Em todos os casos o otimizador é o AdamW, com taxa de $5\times10^{-5}$, decaimento linear e lote efetivo de 32.
+
+\begin{table}[t]
+\centering
+\caption{Regime de treino: script oficial do CodeT5 e fases deste trabalho.}
+\label{tab:regime}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}>{\raggedright\arraybackslash}p{0.2\columnwidth}>{\raggedright\arraybackslash}p{0.27\columnwidth}>{\raggedright\arraybackslash}p{0.22\columnwidth}>{\raggedright\arraybackslash}p{0.23\columnwidth}@{}}
+\toprule
+ & Oficial & Desenvolvimento & Confirmatório \\
+\midrule
+Épocas & até 50 & 10 (\emph{small}), 8 (\emph{medium}) & até 50 \\
+Aquecimento & 1.000 passos & 10\% & 1.000 passos \\
+Escolha do ponto & BLEU+EM, 10 feixes, 5.000 ex.\ sorteados por época & EM gulosa, 1.000 ex.\ fixos & EM gulosa, 1.000 ex.\ fixos \\
+Parada & BLEU+EM e perplexidade $>$5 épocas sem melhora & -- & 5 épocas sem melhora na EM \\
+\emph{Clipping} & não & 1,0 & 1,0 \\
+Precisão & fp32 & fp32 (T4) & bf16 (A100, RTX 3090) \\
+Teste & 10 feixes & 5 feixes & 5 feixes \\
+Sementes & 1 (não reportada) & 1234 & 42, 7, 2026 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Desenho do estudo}
+\label{sec:desenho}
+Os resultados se dividem em três grupos, reportados separadamente. \textbf{Desenvolvimento:} os experimentos com a semente 1234, que orientaram o método e consultaram o teste. \textbf{Confirmatório:} as hipóteses da Tabela~\ref{tab:hipoteses}, testadas com três sementes novas sob um protocolo registrado em 23/11/2026, antes dos experimentos finais; o protocolo fixa hipóteses, estatísticas, regras de decisão e análises de robustez, e cada desvio posterior foi registrado com data e motivo. \textbf{Exploratório:} qualquer análise fora dessa lista. Para cada semente $s$ treinam-se um modelo com plano de edição (E5$_s$) e um de saída normal (E6$_s$). Na H4, o lado de comparação usa o mesmo número de modelos, ambos do mesmo formato e de sementes vizinhas; qual formato entra é escolhido pela EM na validação.
+
+\begin{table}[t]
+\centering
+\caption{Hipóteses confirmatórias. Família principal (\emph{small}): H1--H5; família \emph{medium}: H1m--H3m, as mesmas H1--H3 (artigo: 13,96\%).}
+\label{tab:hipoteses}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}l>{\raggedright\arraybackslash}p{0.5\columnwidth}>{\raggedright\arraybackslash}p{0.33\columnwidth}@{}}
+\toprule
+ & Hipótese & Comparação \\
+\midrule
+H1 & O plano de edição supera o controle com o mesmo orçamento & E5$_s$ $\times$ E6$_s$ \\
+H2 & O reranqueamento supera o modelo único & Rerank(E5$_s$, E6$_s$) $\times$ E5$_s$ \\
+H3 & O reranqueamento supera o artigo & Rerank(E5$_s$, E6$_s$) $\times$ 21,61\% \\
+H4 & O ganho vem da complementaridade dos formatos, e não do número de modelos & Rerank(E5$_s$, E6$_s$) $\times$ par do mesmo formato \\
+H5 & Um reranqueador treinado supera a soma das notas & Treinado $\times$ Rerank(E5$_s$, E6$_s$) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Métricas e análise estatística}
+\label{sec:estatistica}
+A métrica principal é a \textbf{EM}, a porcentagem de saídas idênticas à referência token a token, como no artigo; o \textbf{BLEU-4} é secundário e usa a função do repositório oficial. Reportam-se também o \emph{baseline} de cópia e a fração de saídas idênticas à entrada. As hipóteses são testadas com \emph{bootstrap} pareado sobre os exemplos de teste~\cite{koehn2004significance,efron1993bootstrap}: em cada uma das 10.000 reamostragens, a mesma amostra de exemplos é usada para todas as sementes, e a estatística é a diferença de EM média sobre as sementes. O valor-$p$ unilateral é a fração das reamostragens com diferença $\le 0$ (na H3, com EM média $\le$ artigo). Os valores-$p$ de cada família são corrigidos por Holm~\cite{holm1979}, e uma hipótese é \emph{suportada} se o valor ajustado for menor que 0,05 \emph{e} a diferença for positiva em pelo menos duas das três sementes (exceto a H3). Reportam-se ainda o McNemar exato~\cite{mcnemar1947} por semente e a média $\pm$ desvio-padrão entre sementes. O código de análise foi testado com dados sintéticos, com e sem efeito, e congelado antes dos resultados, com o \emph{hash} de cada arquivo registrado.
+
+%==============================================================
+\section{Resultados}
+\label{sec:resultados}
+
+\subsection{Replicação e desenvolvimento}
+\label{sec:replicacao}
+A Tabela~\ref{tab:replicacao} resume a replicação. A primeira execução (E0), interrompida na 4ª época de um cronograma de 10, ficou 1,01 ponto abaixo do artigo. Usar 10 feixes, como no artigo, muda a EM em 0,36 ponto, sem significância (E1); repetir a replicação com outra ordem dos dados muda 0,84 ponto (E0'); continuar o treino por 3 épocas até a taxa de aprendizado chegar a zero, escolhendo o ponto pela EM, leva a 21,51\%, indistinguível do artigo (E2), enquanto a perda na validação fica estável. Dobrar o peso dos exemplos com inserção (E4) não reduziu os erros, só mudou o tipo deles: a EM nas inserções subiu de 6,9\% para 9,7\% e a das remoções caiu de 33,0\% para 27,6\%.
+
+\begin{table}[t]
+\centering
+\caption{Replicação no \emph{small} (teste; semente de desenvolvimento). Inalt.: saídas idênticas à entrada. $p$: McNemar contra E0.}
+\label{tab:replicacao}
+\setlength{\tabcolsep}{3pt}
+\footnotesize
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Execução & EM (\%) & IC 95\% & BLEU-4 & Inalt. & $p$ \\
+\midrule
+Artigo: CodeT5-base       & 21,61 & -- & 77,43 & -- & -- \\
+Artigo: CodeT5-small      & 19,06 & -- & 76,23 & -- & -- \\
+\emph{Baseline} de cópia  & 0,00 & -- & 78,06 & 100\% & -- \\
+\midrule
+E0 Replicação (4 épocas)  & 20,60 & 19,5--21,6 & 75,22 & 7,0\% & -- \\
+E0' Repetição de E0       & 19,76 & 18,7--20,8 & 78,16 & 13,5\% & 0,057 \\
+E1 E0 + 10 feixes         & 20,96 & 19,9--22,0 & 75,58 & 7,4\% & 0,094 \\
+E2 E0 + 3 épocas          & 21,51 & 20,5--22,6 & 75,20 & 3,3\% & 0,02 \\
+E3 CodeT5-small           & 18,80 & 17,8--19,8 & 75,72 & 17,8\% & $<$0,001 \\
+E4 Perda ponderada        & 17,96 & 17,0--19,0 & 77,48 & 11,9\% & $<$0,001$^{*}$ \\
+\bottomrule
+\multicolumn{6}{@{}p{0.97\columnwidth}@{}}{\scriptsize $^{*}$Contra o controle E0' (mesmo script e mesma ordem dos dados): $p=2\times10^{-6}$.}
+\end{tabular}
+\end{table}
+
+No desenvolvimento do método (semente 1234; 10 épocas no \emph{small} e 8 no \emph{medium}), o reranqueamento chegou a 24,03\% e 14,48\% de EM, e o plano de edição superou o controle em 0,60 ponto no \emph{small} ($p=0{,}25$) e 1,22 no \emph{medium} ($p=0{,}003$). Uma ablação indicou que o ingrediente principal eram os dois juízes: com os mesmos candidatos, julgar só pelo modelo com plano dava 22,86\%, e somar a nota do modelo de saída normal levava a 24,03\%; acrescentar os outros cinco modelos treinados no projeto não ajudava (24,18\%). Dessa ablação veio a conclusão de que o ganho vinha da complementaridade entre os formatos, que a H4 foi registrada para testar.
+
+\subsection{Avaliação confirmatória}
+\label{sec:confirmatorio}
+A Fig.~\ref{fig:hipoteses} e a Tabela~\ref{tab:sistemas} resumem os resultados. \textbf{H1--H3 foram suportadas nos dois conjuntos.} O plano de edição superou o controle com o mesmo orçamento em 1,59 ponto no \emph{small} (IC 95\%: 0,89 a 2,30) e em 0,65 no \emph{medium} (0,04 a 1,25), com diferença positiva nas três sementes em ambos. O reranqueamento superou o modelo com plano em 2,22 e 3,64 pontos e o artigo em 3,26 e 3,83, com todo o intervalo acima do valor publicado. A variação entre sementes foi pequena (desvio-padrão de 0,2 a 0,5 ponto), bem menor que esses efeitos. A robustez confirmou os números: o avaliador oficial do CodeT5 reproduziu EM e BLEU-4 de todas as predições na segunda casa decimal, e a análise sem duplicados coincidiu com a principal.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\columnwidth]{figures/fig_hipoteses.pdf}
+\caption{Hipóteses confirmatórias: diferença de EM média nas três sementes (pontos percentuais; na H3, para o artigo), intervalo de 95\% por \emph{bootstrap} e uma marca por semente. Marcador cheio: suportada após Holm e regra do sinal. A linha separa as famílias \emph{small} e \emph{medium}.}
+\label{fig:hipoteses}
+\end{figure}
+
+\begin{table}[t]
+\centering
+\caption{Teste, sementes confirmatórias (média $\pm$ desvio-padrão em 42, 7 e 2026). Inalt.: saídas idênticas à entrada. $^\dagger$Exploratório.}
+\label{tab:sistemas}
+\setlength{\tabcolsep}{2.5pt}
+\footnotesize
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{3}{c}{\emph{small}} & \multicolumn{3}{c}{\emph{medium}} \\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+Sistema & EM & BLEU & Inalt. & EM & BLEU & Inalt. \\
+\midrule
+Artigo: CodeT5-base & 21,61 & 77,43 & -- & 13,96 & 87,64 & -- \\
+\emph{Baseline} de cópia & 0,00 & 78,06 & 100 & 0,00 & 90,91 & 100 \\
+\midrule
+E6 Controle & 21,05$\pm$0,53 & 74,55 & 3,5 & 13,51$\pm$0,31 & 88,36 & 15,2 \\
+E5 Plano de edição & 22,64$\pm$0,53 & 72,84 & 0,3 & 14,16$\pm$0,21 & 86,75 & 1,0 \\
+Rerank(E5, E6) & \textbf{24,87}$\pm$0,29 & 76,87 & 0,0 & \textbf{17,79}$\pm$0,41 & 88,18 & 0,0 \\
+Par do mesmo formato & 24,47$\pm$0,24 & 72,39 & 0,0 & -- & -- & -- \\
+Reranqueador treinado & 25,10$\pm$0,31 & 72,39 & 0,0 & -- & -- & -- \\
+Juízes de 6 modelos$^\dagger$ & 26,77 & 77,90 & -- & 19,69 & 88,59 & -- \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Os efeitos confirmatórios diferem dos de desenvolvimento em dois pontos. Primeiro, o efeito do plano de edição foi maior no \emph{small} que no \emph{medium}, o contrário do desenvolvimento, e a interpretação de que o ganho cresce com o tamanho dos métodos não se sustenta. Segundo, no \emph{medium} todos os sistemas melhoraram muito (o reranqueamento passou de 14,48\% para 17,79\%), o que indica que as 8 épocas do desenvolvimento eram insuficientes nesse conjunto. A Fig.~\ref{fig:curvas} mostra a EM na validação por época: a parada antecipada encerrou os treinos entre as épocas 12 e 27, com a taxa de aprendizado ainda entre 57\% e 87\% do pico.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_curvas.pdf}
+\caption{EM na validação (1.000 exemplos fixos, decodificação gulosa) por época, para o plano de edição e o controle nas três sementes. O ponto marca a época escolhida; o treino para depois de 5 épocas sem melhora.}
+\label{fig:curvas}
+\end{figure*}
+
+\textbf{H4 e H5 não foram suportadas.} O par do mesmo formato escolhido na validação foi sempre o de dois modelos com plano de edição de sementes vizinhas, e ele chega a 24,47\%, só 0,39 ponto abaixo do reranqueamento com formatos diferentes (IC: $-$0,17 a 0,98; $p$ ajustado 0,18). Portanto, a maior parte do ganho do reranqueamento sobre o modelo único vem de combinar dois juízes, e não especificamente de combinar dois formatos. A complementaridade aparece no perfil de erros, e não na EM total (Fig.~\ref{fig:tipos}): o par com plano de edição acerta mais remoções (42,8\% contra 39,2\%), e o par com formatos diferentes acerta mais substituições (23,2\% contra 20,6\%), inserções (11,4\% contra 8,3\%) e correções mistas (12,9\% contra 10,1\%). O par de dois modelos de saída normal é um juiz fraco: 18,9\% a 19,9\% na validação, contra 23,7\% a 25,0\% do par com plano. O reranqueador treinado ficou 0,23 ponto acima da soma das notas, sem significância, e reproduziu a distribuição dos dados: 44,0\% de EM nas remoções e só 7,5\% nas inserções. A referência está entre os candidatos em cerca de 56\% dos casos no \emph{small} e 37\% no \emph{medium}, e nenhum critério de escolha testado chegou perto desse teto. Como exploração, somar as notas dos seis modelos treinados levou a 26,77\% e 19,69\%, mais um indício de que combinar juízes é o que mais rende.
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_tipos.pdf}
+\caption{EM no teste por tipo da correção de referência, média nas três sementes, com intervalo de 95\%. O plano de edição acerta mais remoções que o controle. No \emph{small}, o par de dois modelos com plano (verde) acerta mais remoções que o reranqueamento com formatos diferentes (vermelho), que é o melhor nas substituições, nas inserções e nas correções mistas.}
+\label{fig:tipos}
+\end{figure*}
+
+\subsection{Análise qualitativa cega}
+\label{sec:qualitativa}
+Sessenta exemplos de teste em que ao menos um de E5$_{42}$, E6$_{42}$ e Rerank$_{42}$ erra foram sorteados em cada conjunto, e as três saídas de cada exemplo foram classificadas em ordem embaralhada, sem a identidade dos sistemas, revelada só ao fim. As saídas idênticas à referência ou à entrada foram classificadas automaticamente; as demais (150 no \emph{small} e 160 no \emph{medium}) foram classificadas pelo modelo de linguagem Gemini 4 Neon (nível de raciocínio \emph{High}), a partir de uma planilha com as instruções e, para cada saída, a descrição das edições da referência e da predição. A amostra do \emph{small} é confirmatória; a do \emph{medium}, exploratória. \pend{Verificação do autor: concordância e $\kappa$ em 30 saídas sorteadas de cada conjunto.}
+
+\begin{figure*}[t]
+\centering
+\includegraphics[width=0.95\textwidth]{figures/fig_qualitativa.pdf}
+\caption{Classificação cega das saídas em 60 exemplos sorteados por conjunto (semente 42), entre os que ao menos um sistema erra.}
+\label{fig:qualitativa}
+\end{figure*}
+
+A Fig.~\ref{fig:qualitativa} mostra três padrões. Primeiro, a remoção indevida (apagar código quando a correção exigia inserir ou trocar) é o erro mais comum nos três sistemas do \emph{small}, cerca de 40\% dos erros de cada um, e no \emph{medium} é muito mais frequente no plano de edição (23 saídas, contra 13 do controle): é a face qualitativa do viés de remoção. Segundo, o reranqueamento erra menos de lugar que os modelos isolados no \emph{small} (6 edições em outro lugar, contra 9 e 10), mas acerta o lugar e erra o conteúdo com mais frequência (17 saídas); no \emph{medium}, com métodos maiores, o erro de localização domina (24 saídas). Terceiro, o controle devolve a entrada inalterada em 7 das 60 saídas do \emph{medium}, contra 1 do plano de edição e nenhuma do reranqueamento. Só três saídas foram consideradas equivalentes à referência, o que sugere que, nesta tarefa, a EM subestima pouco a qualidade real.
+
+%==============================================================
+\section{Discussão}
+\label{sec:discussao}
+
+\textbf{O plano de edição funciona, mas reforça o viés de remoção.} Declarar a edição antes de escrever quase elimina a saída ``segura'' de copiar a entrada (no \emph{medium}, de 15,2\% para 1,0\%) e aumenta a EM nos dois conjuntos. Em troca, o plano favorece remoções: um plano do tipo ``apague $a$'' é curto e provável, e as inserções e correções mistas, que exigem escrever código novo, não melhoram ou pioram. É o mesmo compromisso visto com a perda ponderada: mudar a formulação desloca a fronteira entre os tipos de edição, mas um único modelo não resolve todos.
+
+\textbf{O que o reranqueamento aproveita é a combinação de juízes.} O resultado mais robusto do estudo é que somar as log-probabilidades de dois modelos sobre a união dos seus candidatos ganha de 2 a 4 pontos sobre o melhor modelo isolado. A conclusão do desenvolvimento, de que esse ganho vinha da diferença de formato, não resistiu à H4: dois modelos com plano de edição quase empatam com a combinação de formatos. O formato do segundo juiz define \emph{quais} erros são corrigidos, não quantos. Esse resultado só apareceu porque a comparação foi registrada antes dos dados; a ablação do desenvolvimento não incluía dois modelos do mesmo formato.
+
+\textbf{BLEU e EM discordam.} Em todo o projeto, mudanças que alongam as saídas sobem o BLEU-4 sem subir a EM, e o plano de edição, que mais acerta entre os modelos isolados, tem o menor BLEU-4. Nenhum sistema supera o BLEU-4 do \emph{baseline} de cópia em nenhum conjunto.
+
+\textbf{Custo.} O reranqueamento usa dois modelos e, na inferência, gera 10 candidatos com cada um e pontua a união com os dois, cerca de três a quatro vezes o custo de um modelo com \emph{beam search}.
+
+%==============================================================
+\section{Limitações e ameaças à validade}
+\label{sec:ameacas}
+
+\textbf{Valor do artigo.} O artigo reporta uma única execução; as comparações tratam 21,61\% e 13,96\% como constantes, embora a repetição da replicação sugira variação da ordem de um ponto entre execuções. \textbf{Regime e plataforma.} A escolha do ponto e a parada antecipada usam a EM gulosa em 1.000 exemplos, e não BLEU+EM com 10 feixes em 5.000; os treinos usaram bf16 em GPUs diferentes (A100 e RTX 3090), às vezes diferentes dentro de um mesmo par E5$_s$/E6$_s$, sempre com lote efetivo de 32. \textbf{Incerteza.} O \emph{bootstrap} mede a incerteza dos exemplos de teste com os modelos fixos; a variação entre treinos entra só pela regra do sinal e pelo desvio-padrão entre três sementes. Em simulação, esse desenho tem cerca de 58\% de poder para um efeito de +1,0 ponto no pior caso de Holm. \textbf{Dados.} A verificação de vazamento cobre só igualdade exata, e muitas correções dependem de contexto ausente do método, como campos da classe. \textbf{Análise qualitativa.} As categorias de 310 saídas foram atribuídas por um modelo de linguagem, e não por um especialista humano, e modelos usados como avaliadores têm vieses próprios; a amostra tem 60 exemplos por conjunto, e as contagens por categoria são descritivas. \textbf{Desvios do protocolo.} Onze desvios foram registrados durante a execução, nenhum deles nas hipóteses, nos testes ou nas regras de decisão; os principais são o aquecimento de 1.000 passos, para igualar o regime oficial, a anotação por modelo de linguagem e a análise qualitativa do \emph{medium}, que não estava prevista.
+
+%==============================================================
+\section{Conclusão}
+\label{sec:conclusao}
+
+Este trabalho replicou o CodeT5 no refinamento de código do CodeXGLUE e propôs duas mudanças motivadas pela análise de erros: um plano de edição como alvo do ajuste fino e um reranqueamento que usa dois modelos como juízes. Numa avaliação pré-registrada com três sementes, o reranqueamento superou o artigo em 3,3 pontos de EM no \emph{small} e 3,8 no \emph{medium}, e o plano de edição superou um controle com o mesmo orçamento nos dois conjuntos. A avaliação também corrigiu uma conclusão do desenvolvimento: o ganho do reranqueamento vem sobretudo de combinar juízes, com a diferença de formato mudando o perfil dos erros corrigidos, e não a EM total.
+
+\textbf{Trabalhos futuros.} A referência está entre os candidatos em cerca de metade dos casos, e nenhum critério testado se aproxima desse teto; critérios de escolha que usem contexto da classe são o próximo passo natural. A motivação original do projeto era a recomendação de refatorações: um piloto com 4.000 pares de quatro tipos de refatoração do MaRV~\cite{nunes2025marv}, detectados pelo RefactoringMiner~\cite{tsantalis2018refactoringminer}, não superou o \emph{baseline} de cópia. Refatorações são, por natureza, edições localizadas, o que torna o plano de edição um ponto de partida natural sobre um conjunto com métodos completos e \emph{commits} sem outras mudanças.
+
+\textbf{Disponibilidade.} Código de treino e de análise, protocolo pré-registrado com o registro de desvios, registro de execuções e \emph{hashes} do código de análise: \pend{link do repositório}.
+
+\begin{thebibliography}{00}
+\bibitem{wang2021codet5} Y. Wang, W. Wang, S. Joty, and S. C. H. Hoi, ``CodeT5: Identifier-aware unified pre-trained encoder-decoder models for code understanding and generation,'' in \emph{Proc. EMNLP}, 2021. doi:~10.18653/v1/2021.emnlp-main.685.
+\bibitem{lu2021codexglue} S. Lu \emph{et al.}, ``CodeXGLUE: A machine learning benchmark dataset for code understanding and generation,'' arXiv:2102.04664, 2021.
+\bibitem{raffel2020t5} C. Raffel \emph{et al.}, ``Exploring the limits of transfer learning with a unified text-to-text transformer,'' \emph{J. Mach. Learn. Res.}, vol. 21, no. 140, 2020.
+\bibitem{tufano2019bugfix} M. Tufano, C. Watson, G. Bavota, M. Di Penta, M. White, and D. Poshyvanyk, ``An empirical study on learning bug-fixing patches in the wild via neural machine translation,'' \emph{ACM Trans. Softw. Eng. Methodol.}, vol. 28, no. 4, 2019. doi:~10.1145/3340544.
+\bibitem{zhang2022coditt5} J. Zhang, S. Panthaplackel, P. Nie, J. J. Li, and M. Gligoric, ``CoditT5: Pretraining for source code and natural language editing,'' in \emph{Proc. ASE}, 2022. doi:~10.1145/3551349.3556955.
+\bibitem{chakraborty2022codit} S. Chakraborty, Y. Ding, M. Allamanis, and B. Ray, ``CODIT: Code editing with tree-based neural models,'' \emph{IEEE Trans. Softw. Eng.}, 2022.
+\bibitem{panthaplackel2020comments} S. Panthaplackel, P. Nie, M. Gligoric, J. J. Li, and R. J. Mooney, ``Learning to update natural language comments based on code changes,'' in \emph{Proc. ACL}, 2020.
+\bibitem{shen2004reranking} L. Shen, A. Sarkar, and F. J. Och, ``Discriminative reranking for machine translation,'' in \emph{Proc. HLT-NAACL}, 2004.
+\bibitem{yee2019noisychannel} K. Yee, Y. Dauphin, and M. Auli, ``Simple and effective noisy channel modeling for neural machine translation,'' in \emph{Proc. EMNLP-IJCNLP}, 2019.
+\bibitem{zhang2023coderreviewer} T. Zhang, T. Yu, T. B. Hashimoto, M. Lewis, W. Yih, D. Fried, and S. I. Wang, ``Coder reviewer reranking for code generation,'' in \emph{Proc. ICML}, 2023.
+\bibitem{hinton2002poe} G. E. Hinton, ``Training products of experts by minimizing contrastive divergence,'' \emph{Neural Comput.}, vol. 14, no. 8, pp. 1771--1800, 2002.
+\bibitem{koehn2004significance} P. Koehn, ``Statistical significance tests for machine translation evaluation,'' in \emph{Proc. EMNLP}, 2004.
+\bibitem{dror2018hitchhiker} R. Dror, G. Baumer, S. Shlomov, and R. Reichart, ``The hitchhiker's guide to testing statistical significance in natural language processing,'' in \emph{Proc. ACL}, 2018.
+\bibitem{bouthillier2021variance} X. Bouthillier \emph{et al.}, ``Accounting for variance in machine learning benchmarks,'' in \emph{Proc. MLSys}, 2021.
+\bibitem{nosek2018preregistration} B. A. Nosek, C. R. Ebersole, A. C. DeHaven, and D. T. Mellor, ``The preregistration revolution,'' \emph{Proc. Natl. Acad. Sci. USA}, vol. 115, no. 11, pp. 2600--2606, 2018.
+\bibitem{holm1979} S. Holm, ``A simple sequentially rejective multiple test procedure,'' \emph{Scand. J. Statist.}, vol. 6, no. 2, pp. 65--70, 1979.
+\bibitem{efron1993bootstrap} B. Efron and R. J. Tibshirani, \emph{An Introduction to the Bootstrap}. Chapman \& Hall, 1993. doi:~10.1007/978-1-4899-4541-9.
+\bibitem{mcnemar1947} Q. McNemar, ``Note on the sampling error of the difference between correlated proportions or percentages,'' \emph{Psychometrika}, vol. 12, no. 2, pp. 153--157, 1947. doi:~10.1007/BF02295996.
+\bibitem{tsantalis2018refactoringminer} N. Tsantalis, M. Mansouri, L. M. Eshkevari, D. Mazinanian, and D. Dig, ``Accurate and efficient refactoring detection in commit history,'' in \emph{Proc. ICSE}, 2018. doi:~10.1145/3180155.3180206.
+\bibitem{nunes2025marv} H. Nunes, T. Sharma, and E. Figueiredo, ``MaRV: A manually validated refactoring dataset,'' in \emph{Proc. FORGE}, 2025. doi:~10.1109/FORGE66646.2025.00023.
+\end{thebibliography}
+
+\end{document}

@@ -1,0 +1,140 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1795108314.596937     220 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+saída em formato de edição ligada (max_tgt=400)
+device=cuda gpu=Tesla T4 bf16=False max_src=240 max_tgt=400
+tamanhos: {'train': 52364, 'validation': 6546, 'test': 6545}
+carregando pesos de: Salesforce/codet5-base
+lote efetivo=32 (micro 4 x 8); 1637 atualizações/época; cronograma para 8 épocas = 13096 atualizações; lr inicial=0.00e+00
+  época 1 passo 0/13091 loss=7.5998 lr=0.00e+00
+  época 1 passo 800/13091 loss=1.0523 lr=3.82e-06
+  época 1 passo 1600/13091 loss=0.2682 lr=7.64e-06
+  época 1 passo 2400/13091 loss=0.2857 lr=1.15e-05
+  época 1 passo 3200/13091 loss=0.1566 lr=1.53e-05
+  época 1 passo 4000/13091 loss=0.2867 lr=1.91e-05
+  época 1 passo 4800/13091 loss=0.1399 lr=2.29e-05
+  época 1 passo 5600/13091 loss=0.3016 lr=2.67e-05
+  época 1 passo 6400/13091 loss=0.1266 lr=3.06e-05
+  época 1 passo 7200/13091 loss=0.0650 lr=3.44e-05
+  época 1 passo 8000/13091 loss=0.1475 lr=3.82e-05
+  época 1 passo 8800/13091 loss=0.0665 lr=4.20e-05
+  época 1 passo 9600/13091 loss=0.0705 lr=4.58e-05
+  época 1 passo 10400/13091 loss=0.2024 lr=4.97e-05
+  época 1 passo 11200/13091 loss=0.1235 lr=4.96e-05
+  época 1 passo 12000/13091 loss=0.0971 lr=4.92e-05
+  época 1 passo 12800/13091 loss=0.0811 lr=4.88e-05
+The following generation flags are not valid and may be ignored: ['early_stopping']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+época 1: train_loss=0.4404 dev_loss=0.1048 val_EM=6.40 val_BLEU=83.26 (5090s)
+  -> novo melhor checkpoint (critério em)
+  época 2 passo 0/13091 loss=0.1282 lr=4.86e-05
+  época 2 passo 800/13091 loss=0.0858 lr=4.82e-05
+  época 2 passo 1600/13091 loss=0.0928 lr=4.78e-05
+  época 2 passo 2400/13091 loss=0.0600 lr=4.73e-05
+  época 2 passo 3200/13091 loss=0.1291 lr=4.69e-05
+  época 2 passo 4000/13091 loss=0.0897 lr=4.65e-05
+  época 2 passo 4800/13091 loss=0.1025 lr=4.61e-05
+  época 2 passo 5600/13091 loss=0.1396 lr=4.56e-05
+  época 2 passo 6400/13091 loss=0.0716 lr=4.52e-05
+  época 2 passo 7200/13091 loss=0.2186 lr=4.48e-05
+  época 2 passo 8000/13091 loss=0.0644 lr=4.44e-05
+  época 2 passo 8800/13091 loss=0.0928 lr=4.39e-05
+  época 2 passo 9600/13091 loss=0.0887 lr=4.35e-05
+  época 2 passo 10400/13091 loss=0.0997 lr=4.31e-05
+  época 2 passo 11200/13091 loss=0.1350 lr=4.27e-05
+  época 2 passo 12000/13091 loss=0.1465 lr=4.22e-05
+  época 2 passo 12800/13091 loss=0.1282 lr=4.18e-05
+época 2: train_loss=0.1072 dev_loss=0.0872 val_EM=8.00 val_BLEU=85.31 (5065s)
+  -> novo melhor checkpoint (critério em)
+  época 3 passo 0/13091 loss=0.0669 lr=4.17e-05
+  época 3 passo 800/13091 loss=0.0739 lr=4.12e-05
+  época 3 passo 1600/13091 loss=0.0326 lr=4.08e-05
+  época 3 passo 2400/13091 loss=0.0627 lr=4.04e-05
+  época 3 passo 3200/13091 loss=0.0728 lr=4.00e-05
+  época 3 passo 4000/13091 loss=0.0959 lr=3.95e-05
+  época 3 passo 4800/13091 loss=0.1119 lr=3.91e-05
+  época 3 passo 5600/13091 loss=0.1233 lr=3.87e-05
+  época 3 passo 6400/13091 loss=0.1219 lr=3.83e-05
+  época 3 passo 7200/13091 loss=0.0580 lr=3.78e-05
+  época 3 passo 8000/13091 loss=0.0900 lr=3.74e-05
+  época 3 passo 8800/13091 loss=0.0559 lr=3.70e-05
+  época 3 passo 9600/13091 loss=0.0686 lr=3.66e-05
+  época 3 passo 10400/13091 loss=0.0771 lr=3.61e-05
+  época 3 passo 11200/13091 loss=0.0501 lr=3.57e-05
+  época 3 passo 12000/13091 loss=0.0662 lr=3.53e-05
+  época 3 passo 12800/13091 loss=0.0985 lr=3.49e-05
+época 3: train_loss=0.0898 dev_loss=0.0803 val_EM=6.90 val_BLEU=86.87 (5048s)
+  época 4 passo 0/13091 loss=0.1112 lr=3.47e-05
+  época 4 passo 800/13091 loss=0.0583 lr=3.43e-05
+  época 4 passo 1600/13091 loss=0.0789 lr=3.39e-05
+  época 4 passo 2400/13091 loss=0.2001 lr=3.34e-05
+  época 4 passo 3200/13091 loss=0.0905 lr=3.30e-05
+  época 4 passo 4000/13091 loss=0.1166 lr=3.26e-05
+  época 4 passo 4800/13091 loss=0.0730 lr=3.22e-05
+  época 4 passo 5600/13091 loss=0.0686 lr=3.18e-05
+  época 4 passo 6400/13091 loss=0.0675 lr=3.13e-05
+  época 4 passo 7200/13091 loss=0.1554 lr=3.09e-05
+  época 4 passo 8000/13091 loss=0.1106 lr=3.05e-05
+  época 4 passo 8800/13091 loss=0.0751 lr=3.01e-05
+  época 4 passo 9600/13091 loss=0.2500 lr=2.96e-05
+  época 4 passo 10400/13091 loss=0.0798 lr=2.92e-05
+  época 4 passo 11200/13091 loss=0.0850 lr=2.88e-05
+  época 4 passo 12000/13091 loss=0.0659 lr=2.84e-05
+  época 4 passo 12800/13091 loss=0.0539 lr=2.79e-05
+época 4: train_loss=0.0799 dev_loss=0.0770 val_EM=7.70 val_BLEU=86.95 (5067s)
+  época 5 passo 0/13091 loss=0.0467 lr=2.78e-05
+  época 5 passo 800/13091 loss=0.0818 lr=2.74e-05
+  época 5 passo 1600/13091 loss=0.0650 lr=2.69e-05
+  época 5 passo 2400/13091 loss=0.0731 lr=2.65e-05
+  época 5 passo 3200/13091 loss=0.0445 lr=2.61e-05
+  época 5 passo 4000/13091 loss=0.0786 lr=2.57e-05
+  época 5 passo 4800/13091 loss=0.1175 lr=2.52e-05
+  época 5 passo 5600/13091 loss=0.0658 lr=2.48e-05
+  época 5 passo 6400/13091 loss=0.0655 lr=2.44e-05
+  época 5 passo 7200/13091 loss=0.0902 lr=2.40e-05
+  época 5 passo 8000/13091 loss=0.0433 lr=2.35e-05
+  época 5 passo 8800/13091 loss=0.0617 lr=2.31e-05
+  época 5 passo 9600/13091 loss=0.0723 lr=2.27e-05
+  época 5 passo 10400/13091 loss=0.0648 lr=2.23e-05
+  época 5 passo 11200/13091 loss=0.0773 lr=2.18e-05
+  época 5 passo 12000/13091 loss=0.0548 lr=2.14e-05
+  época 5 passo 12800/13091 loss=0.0696 lr=2.10e-05
+época 5: train_loss=0.0729 dev_loss=0.0750 val_EM=9.30 val_BLEU=86.86 (5052s)
+  -> novo melhor checkpoint (critério em)
+  época 6 passo 0/13091 loss=0.0699 lr=2.08e-05
+  época 6 passo 800/13091 loss=0.0656 lr=2.04e-05
+  época 6 passo 1600/13091 loss=0.0615 lr=2.00e-05
+  época 6 passo 2400/13091 loss=0.0491 lr=1.96e-05
+  época 6 passo 3200/13091 loss=0.0829 lr=1.91e-05
+  época 6 passo 4000/13091 loss=0.1033 lr=1.87e-05
+  época 6 passo 4800/13091 loss=0.1125 lr=1.83e-05
+  época 6 passo 5600/13091 loss=0.0786 lr=1.79e-05
+  época 6 passo 6400/13091 loss=0.0598 lr=1.74e-05
+  época 6 passo 7200/13091 loss=0.0708 lr=1.70e-05
+  época 6 passo 8000/13091 loss=0.0536 lr=1.66e-05
+  época 6 passo 8800/13091 loss=0.0809 lr=1.62e-05
+  época 6 passo 9600/13091 loss=0.0399 lr=1.57e-05
+  época 6 passo 10400/13091 loss=0.0380 lr=1.53e-05
+  época 6 passo 11200/13091 loss=0.0688 lr=1.49e-05
+  época 6 passo 12000/13091 loss=0.0614 lr=1.45e-05
+  época 6 passo 12800/13091 loss=0.0960 lr=1.40e-05
+época 6: train_loss=0.0673 dev_loss=0.0737 val_EM=9.60 val_BLEU=86.08 (5056s)
+  -> novo melhor checkpoint (critério em)
+orçamento de tempo atingido; seguindo para o teste com o melhor checkpoint
+  gerando 8/6545
+  gerando 408/6545
+  gerando 808/6545
+  gerando 1208/6545
+  gerando 1608/6545
+  gerando 2008/6545
+  gerando 2408/6545
+  gerando 2808/6545
+  gerando 3208/6545
+  gerando 3608/6545
+  gerando 4008/6545
+  gerando 4408/6545
+  gerando 4808/6545
+  gerando 5208/6545
+  gerando 5608/6545
+  gerando 6008/6545
+  gerando 6408/6545
+[teste e5m_edit] beams=5 lp=1.0 BLEU=85.09 EM=12.44 len_ratio=0.93 unchanged_pct=0.58 (3264s)
+checkpoint: /kaggle/working/results/best_e5m_edit

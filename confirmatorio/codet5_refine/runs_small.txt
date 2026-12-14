@@ -1,0 +1,7 @@
+# RUN          TASK          EDIT  SEED   (confirmatório, família principal: H1-H5)
+e5_s42         refine-small  1     42
+e6_s42         refine-small  0     42
+e5_s7          refine-small  1     7
+e6_s7          refine-small  0     7
+e5_s2026       refine-small  1     2026
+e6_s2026       refine-small  0     2026

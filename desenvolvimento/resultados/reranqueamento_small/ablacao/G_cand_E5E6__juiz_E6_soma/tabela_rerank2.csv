@@ -1,0 +1,14 @@
+metodo,val_EM,test_EM,ic95,p_vs_e5_edit,p_vs_e2_cont,p_vs_e6_full
+e0 sozinho (1º candidato do beam),18.9,20.96,"[19.91, 22.01]",0.0064,0.027,0.042
+e0_ctrl sozinho (1º candidato do beam),19.1,19.59,"[18.54, 20.62]",5.8e-08,2.7e-07,8.9e-07
+e2_cont sozinho (1º candidato do beam),20.8,21.83,"[20.74, 22.90]",0.34,1,0.96
+e3_small sozinho (1º candidato do beam),17.7,18.97,"[17.98, 19.98]",3.8e-12,1e-10,7.5e-10
+e4_peso sozinho (1º candidato do beam),17.15,18.11,"[17.16, 19.09]",1.1e-15,5.8e-16,5.2e-15
+e5_edit sozinho (1º candidato do beam),21.5,22.33,"[21.23, 23.39]",1,0.34,0.38
+e6_full sozinho (1º candidato do beam),21.5,21.87,"[20.86, 22.98]",0.38,0.96,1
+media: todos os modelos,7.25,8.43,"[7.78, 9.13]",1.1e-114,2.5e-115,4e-115
+soma: todos os modelos,19.75,21.23,"[20.19, 22.28]",0.027,0.19,0.19
+z: todos os modelos,8.5,9.65,"[8.95, 10.44]",4.7e-97,1.5e-94,1.9e-94
+rank: todos os modelos,7.85,8.95,"[8.24, 9.72]",2.9e-106,4.5e-104,7.7e-105
+"FIXO: soma, e6_full",17.55,18.65,"[17.62, 19.66]",1.1e-11,2.7e-12,1.7e-15
+oráculo,57.25,57.63,"[56.38, 58.89]",0,0,0

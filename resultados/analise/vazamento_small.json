@@ -1,0 +1,12 @@
+{
+ "tarefa": "small",
+ "n_treino": 46680,
+ "n_teste": 5835,
+ "hash_teste": "5f08d1053b29183cbb3dd84ac188da9fff3ccde2b88ea61ed663d6fef36af193",
+ "n_duplicata_entrada": 0,
+ "pct_duplicata_entrada": 0.0,
+ "n_duplicata_par": 0,
+ "pct_duplicata_par": 0.0,
+ "duplicata_entrada": [],
+ "duplicata_par": []
+}

@@ -1,0 +1,54 @@
+[valid] 1000 exemplos, 2 modelos, 16.7 candidatos/exemplo; notas faltando=0, notas infinitas=0
+[test] 6545 exemplos, 2 modelos, 16.7 candidatos/exemplo; notas faltando=0, notas infinitas=0
+modelos (juízes possíveis): ['e5m_edit', 'e6m_full'] | candidatos de: todos
+oráculo (referência entre os candidatos): val 35.60 | teste 38.75
+
+[diagnóstico] 'media' com todos os modelos na validação: EM 11.00 | comprimento escolhido/ref: mediana 1.00, p90 1.21 | escolhe cópia da entrada em 0.0%
+   e5m_edit   nota média: mín   -0.616  mediana  -0.045  máx -0.001  | nota da referência (quando presente): -0.023
+   e6m_full   nota média: mín   -2.655  mediana  -0.232  máx -0.066  | nota da referência (quando presente): -0.214
+
+seleção na validação (cada linha: forma de juntar, proibir cópia, modelos, EM na validação):
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e6m_full', 'val_EM': np.float64(6.3)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(11.0)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'guloso:e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e6m_full', 'val_EM': np.float64(8.2)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(11.0)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'guloso:e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.4)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e6m_full', 'val_EM': np.float64(8.9)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(13.8)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'guloso:e5m_edit+e6m_full', 'val_EM': np.float64(13.8)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.4)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e6m_full', 'val_EM': np.float64(10.5)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(13.8)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'guloso:e5m_edit+e6m_full', 'val_EM': np.float64(13.8)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e6m_full', 'val_EM': np.float64(6.3)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(10.9)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'guloso:e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e6m_full', 'val_EM': np.float64(8.2)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(10.9)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'guloso:e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e6m_full', 'val_EM': np.float64(6.3)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(10.7)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'guloso:e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e5m_edit', 'val_EM': np.float64(12.6)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e6m_full', 'val_EM': np.float64(8.2)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(10.7)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'guloso:e5m_edit', 'val_EM': np.float64(12.6)}
+
+ESCOLHIDO NA VALIDAÇÃO: forma=soma proibir_cópia=False modelos=['e5m_edit', 'e6m_full'] (val EM 13.80)
+
+TESTE:
+   metodo=e5m_edit sozinho (1º candidato do beam) | val_EM=12.8 | test_EM=12.8 | ic95=[12.01, 13.61] | p_vs_e5m_edit=1 | p_vs_e6m_full=0.0033
+   metodo=e6m_full sozinho (1º candidato do beam) | val_EM=11.2 | test_EM=11.58 | ic95=[10.83, 12.35] | p_vs_e5m_edit=0.0033 | p_vs_e6m_full=1
+   metodo=media: todos os modelos | val_EM=11.0 | test_EM=11.47 | ic95=[10.71, 12.28] | p_vs_e5m_edit=0.0018 | p_vs_e6m_full=0.81
+   metodo=soma: todos os modelos | val_EM=13.8 | test_EM=14.48 | ic95=[13.66, 15.36] | p_vs_e5m_edit=2.1e-06 | p_vs_e6m_full=2.7e-16
+   metodo=z: todos os modelos | val_EM=10.9 | test_EM=11.37 | ic95=[10.62, 12.16] | p_vs_e5m_edit=0.0007 | p_vs_e6m_full=0.6
+   metodo=rank: todos os modelos | val_EM=10.7 | test_EM=11.38 | ic95=[10.65, 12.13] | p_vs_e5m_edit=0.00048 | p_vs_e6m_full=0.64
+   metodo=ESCOLHIDO NA VALIDAÇÃO: soma, e5m_edit+e6m_full | val_EM=13.8 | test_EM=14.48 | ic95=[13.64, 15.29] | p_vs_e5m_edit=2.1e-06 | p_vs_e6m_full=2.7e-16
+   metodo=oráculo | val_EM=35.6 | test_EM=38.75 | ic95=[37.56, 39.89] | p_vs_e5m_edit=0 | p_vs_e6m_full=0

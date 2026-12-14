@@ -1,0 +1,9 @@
+metodo,val_EM,test_EM,ic95,p_vs_e5m_edit,p_vs_e6m_full
+e5m_edit sozinho (1º candidato do beam),12.8,12.8,"[12.01, 13.61]",1,0.0033
+e6m_full sozinho (1º candidato do beam),11.2,11.58,"[10.83, 12.35]",0.0033,1
+media: todos os modelos,11.0,11.47,"[10.71, 12.28]",0.0018,0.81
+soma: todos os modelos,13.8,14.48,"[13.66, 15.36]",2.1e-06,2.7e-16
+z: todos os modelos,10.9,11.37,"[10.62, 12.16]",0.0007,0.6
+rank: todos os modelos,10.7,11.38,"[10.65, 12.13]",0.00048,0.64
+"ESCOLHIDO NA VALIDAÇÃO: soma, e5m_edit+e6m_full",13.8,14.48,"[13.64, 15.29]",2.1e-06,2.7e-16
+oráculo,35.6,38.75,"[37.56, 39.89]",0,0

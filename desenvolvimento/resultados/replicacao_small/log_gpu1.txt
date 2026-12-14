@@ -1,0 +1,51 @@
+WARNING: All log messages before absl::InitializeLog() is called are written to STDERR
+I0000 00:00:1793807732.566691     224 cudart_stub.cc:31] Could not find cuda drivers on your machine, GPU will not be used.
+The following generation flags are not valid and may be ignored: ['early_stopping']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+device=cuda gpu=Tesla T4 bf16=False max_src=130 max_tgt=120
+tamanhos: {'train': 46680, 'validation': 5835, 'test': 5835}
+carregando pesos de: Salesforce/codet5-small
+lote efetivo=32 (micro 32 x 1); 1459 atualizações/época; cronograma para 10 épocas = 14590 atualizações; lr inicial=0.00e+00
+  época 1 passo 0/1459 loss=7.9423 lr=3.43e-08
+  época 1 passo 800/1459 loss=0.1962 lr=2.75e-05
+época 1: train_loss=0.5808 dev_loss=0.1526 val_EM=4.80 val_BLEU=78.16 (654s)
+  -> novo melhor checkpoint (critério loss)
+  época 2 passo 0/1459 loss=0.2178 lr=5.00e-05
+  época 2 passo 800/1459 loss=0.1599 lr=4.69e-05
+época 2: train_loss=0.1595 dev_loss=0.1379 val_EM=6.40 val_BLEU=78.44 (663s)
+  -> novo melhor checkpoint (critério loss)
+  época 3 passo 0/1459 loss=0.1574 lr=4.44e-05
+  época 3 passo 800/1459 loss=0.1552 lr=4.14e-05
+época 3: train_loss=0.1434 dev_loss=0.1314 val_EM=8.80 val_BLEU=78.10 (665s)
+  -> novo melhor checkpoint (critério loss)
+  época 4 passo 0/1459 loss=0.1187 lr=3.89e-05
+  época 4 passo 800/1459 loss=0.1044 lr=3.58e-05
+época 4: train_loss=0.1340 dev_loss=0.1274 val_EM=8.70 val_BLEU=77.68 (664s)
+  -> novo melhor checkpoint (critério loss)
+  época 5 passo 0/1459 loss=0.1242 lr=3.33e-05
+  época 5 passo 800/1459 loss=0.1337 lr=3.03e-05
+época 5: train_loss=0.1260 dev_loss=0.1234 val_EM=10.80 val_BLEU=78.09 (664s)
+  -> novo melhor checkpoint (critério loss)
+  época 6 passo 0/1459 loss=0.1483 lr=2.78e-05
+  época 6 passo 800/1459 loss=0.1123 lr=2.47e-05
+época 6: train_loss=0.1200 dev_loss=0.1217 val_EM=13.00 val_BLEU=78.44 (664s)
+  -> novo melhor checkpoint (critério loss)
+  época 7 passo 0/1459 loss=0.1197 lr=2.22e-05
+  época 7 passo 800/1459 loss=0.1011 lr=1.92e-05
+época 7: train_loss=0.1149 dev_loss=0.1203 val_EM=13.40 val_BLEU=78.53 (663s)
+  -> novo melhor checkpoint (critério loss)
+  época 8 passo 0/1459 loss=0.1151 lr=1.67e-05
+  época 8 passo 800/1459 loss=0.0997 lr=1.36e-05
+época 8: train_loss=0.1112 dev_loss=0.1204 val_EM=15.70 val_BLEU=78.43 (665s)
+  época 9 passo 0/1459 loss=0.1109 lr=1.11e-05
+  época 9 passo 800/1459 loss=0.1470 lr=8.06e-06
+época 9: train_loss=0.1078 dev_loss=0.1197 val_EM=14.50 val_BLEU=78.13 (662s)
+  -> novo melhor checkpoint (critério loss)
+  época 10 passo 0/1459 loss=0.1123 lr=5.55e-06
+  época 10 passo 800/1459 loss=0.1067 lr=2.51e-06
+época 10: train_loss=0.1059 dev_loss=0.1197 val_EM=15.20 val_BLEU=78.19 (664s)
+  gerando 32/5835
+  gerando 1632/5835
+  gerando 3232/5835
+  gerando 4832/5835
+[teste e3_small] beams=5 lp=1.0 BLEU=75.72 EM=18.80 len_ratio=0.94 unchanged_pct=17.84 (203s)
+checkpoint: /kaggle/working/results/best_e3_small

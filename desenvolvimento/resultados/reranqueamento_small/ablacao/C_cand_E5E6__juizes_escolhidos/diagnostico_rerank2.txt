@@ -1,0 +1,104 @@
+[valid] 2000 exemplos, 7 modelos, 15.9 candidatos/exemplo; notas faltando=0, notas infinitas=0
+[test] 5835 exemplos, 7 modelos, 15.9 candidatos/exemplo; notas faltando=0, notas infinitas=0
+modelos (juízes possíveis): ['e0', 'e0_ctrl', 'e2_cont', 'e3_small', 'e4_peso', 'e5_edit', 'e6_full'] | candidatos de: e5_edit,e6_full
+oráculo (referência entre os candidatos): val 57.25 | teste 57.63
+
+[diagnóstico] 'media' com todos os modelos na validação: EM 7.25 | comprimento escolhido/ref: mediana 1.16, p90 2.00 | escolhe cópia da entrada em 0.3%
+   e0         nota média: mín   -9.313  mediana  -0.600  máx -0.118  | nota da referência (quando presente): -0.583
+   e0_ctrl    nota média: mín  -12.135  mediana  -0.663  máx -0.128  | nota da referência (quando presente): -0.662
+   e2_cont    nota média: mín  -11.934  mediana  -0.679  máx -0.121  | nota da referência (quando presente): -0.661
+   e3_small   nota média: mín  -15.877  mediana  -0.636  máx -0.087  | nota da referência (quando presente): -0.629
+   e4_peso    nota média: mín  -10.532  mediana  -0.621  máx -0.137  | nota da referência (quando presente): -0.617
+   e5_edit    nota média: mín   -2.716  mediana  -0.080  máx -0.000  | nota da referência (quando presente): -0.036
+   e6_full    nota média: mín  -10.430  mediana  -0.630  máx -0.090  | nota da referência (quando presente): -0.603
+
+seleção na validação (cada linha: forma de juntar, proibir cópia, modelos, EM na validação):
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e0', 'val_EM': np.float64(6.3)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e0_ctrl', 'val_EM': np.float64(5.95)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e2_cont', 'val_EM': np.float64(6.45)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e3_small', 'val_EM': np.float64(5.5)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e4_peso', 'val_EM': np.float64(5.15)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'e6_full', 'val_EM': np.float64(7.45)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(7.25)}
+    {'forma': 'media', 'proibir_copia': 0, 'modelos': 'guloso:e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e0', 'val_EM': np.float64(6.75)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e0_ctrl', 'val_EM': np.float64(6.3)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e2_cont', 'val_EM': np.float64(6.6)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e3_small', 'val_EM': np.float64(6.0)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e4_peso', 'val_EM': np.float64(5.55)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'e6_full', 'val_EM': np.float64(7.5)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(7.25)}
+    {'forma': 'media', 'proibir_copia': 1, 'modelos': 'guloso:e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e0', 'val_EM': np.float64(16.0)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e0_ctrl', 'val_EM': np.float64(14.35)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e2_cont', 'val_EM': np.float64(16.8)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e3_small', 'val_EM': np.float64(15.55)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e4_peso', 'val_EM': np.float64(13.95)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e5_edit', 'val_EM': np.float64(21.9)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'e6_full', 'val_EM': np.float64(17.55)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(19.75)}
+    {'forma': 'soma', 'proibir_copia': 0, 'modelos': 'guloso:e5_edit+e6_full', 'val_EM': np.float64(23.0)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e0', 'val_EM': np.float64(17.05)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e0_ctrl', 'val_EM': np.float64(15.4)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e2_cont', 'val_EM': np.float64(17.55)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e3_small', 'val_EM': np.float64(17.4)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e4_peso', 'val_EM': np.float64(14.9)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e5_edit', 'val_EM': np.float64(21.9)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'e6_full', 'val_EM': np.float64(17.9)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(19.75)}
+    {'forma': 'soma', 'proibir_copia': 1, 'modelos': 'guloso:e5_edit+e6_full', 'val_EM': np.float64(23.0)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e0', 'val_EM': np.float64(6.3)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e0_ctrl', 'val_EM': np.float64(5.95)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e2_cont', 'val_EM': np.float64(6.45)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e3_small', 'val_EM': np.float64(5.5)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e4_peso', 'val_EM': np.float64(5.15)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'e6_full', 'val_EM': np.float64(7.45)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(8.5)}
+    {'forma': 'z', 'proibir_copia': 0, 'modelos': 'guloso:e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e0', 'val_EM': np.float64(6.75)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e0_ctrl', 'val_EM': np.float64(6.3)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e2_cont', 'val_EM': np.float64(6.6)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e3_small', 'val_EM': np.float64(6.0)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e4_peso', 'val_EM': np.float64(5.55)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'e6_full', 'val_EM': np.float64(7.5)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(8.55)}
+    {'forma': 'z', 'proibir_copia': 1, 'modelos': 'guloso:e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e0', 'val_EM': np.float64(6.3)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e0_ctrl', 'val_EM': np.float64(5.95)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e2_cont', 'val_EM': np.float64(6.45)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e3_small', 'val_EM': np.float64(5.5)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e4_peso', 'val_EM': np.float64(5.15)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'e6_full', 'val_EM': np.float64(7.45)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'TODOS', 'val_EM': np.float64(7.85)}
+    {'forma': 'rank', 'proibir_copia': 0, 'modelos': 'guloso:e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e0', 'val_EM': np.float64(6.75)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e0_ctrl', 'val_EM': np.float64(6.3)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e2_cont', 'val_EM': np.float64(6.6)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e3_small', 'val_EM': np.float64(6.0)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e4_peso', 'val_EM': np.float64(5.55)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e5_edit', 'val_EM': np.float64(21.85)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'e6_full', 'val_EM': np.float64(7.5)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'TODOS', 'val_EM': np.float64(7.9)}
+    {'forma': 'rank', 'proibir_copia': 1, 'modelos': 'guloso:e5_edit', 'val_EM': np.float64(21.85)}
+
+ESCOLHIDO NA VALIDAÇÃO: forma=soma proibir_cópia=False modelos=['e5_edit', 'e6_full'] (val EM 23.00)
+
+TESTE:
+   metodo=e0 sozinho (1º candidato do beam) | val_EM=18.9 | test_EM=20.96 | ic95=[19.91, 22.01] | p_vs_e5_edit=0.0064 | p_vs_e2_cont=0.027 | p_vs_e6_full=0.042
+   metodo=e0_ctrl sozinho (1º candidato do beam) | val_EM=19.1 | test_EM=19.59 | ic95=[18.54, 20.62] | p_vs_e5_edit=5.8e-08 | p_vs_e2_cont=2.7e-07 | p_vs_e6_full=8.9e-07
+   metodo=e2_cont sozinho (1º candidato do beam) | val_EM=20.8 | test_EM=21.83 | ic95=[20.74, 22.90] | p_vs_e5_edit=0.34 | p_vs_e2_cont=1 | p_vs_e6_full=0.96
+   metodo=e3_small sozinho (1º candidato do beam) | val_EM=17.7 | test_EM=18.97 | ic95=[17.98, 19.98] | p_vs_e5_edit=3.8e-12 | p_vs_e2_cont=1e-10 | p_vs_e6_full=7.5e-10
+   metodo=e4_peso sozinho (1º candidato do beam) | val_EM=17.15 | test_EM=18.11 | ic95=[17.16, 19.09] | p_vs_e5_edit=1.1e-15 | p_vs_e2_cont=5.8e-16 | p_vs_e6_full=5.2e-15
+   metodo=e5_edit sozinho (1º candidato do beam) | val_EM=21.5 | test_EM=22.33 | ic95=[21.23, 23.39] | p_vs_e5_edit=1 | p_vs_e2_cont=0.34 | p_vs_e6_full=0.38
+   metodo=e6_full sozinho (1º candidato do beam) | val_EM=21.5 | test_EM=21.87 | ic95=[20.86, 22.98] | p_vs_e5_edit=0.38 | p_vs_e2_cont=0.96 | p_vs_e6_full=1
+   metodo=media: todos os modelos | val_EM=7.25 | test_EM=8.43 | ic95=[7.78, 9.13] | p_vs_e5_edit=1.1e-114 | p_vs_e2_cont=2.5e-115 | p_vs_e6_full=4e-115
+   metodo=soma: todos os modelos | val_EM=19.75 | test_EM=21.23 | ic95=[20.19, 22.28] | p_vs_e5_edit=0.027 | p_vs_e2_cont=0.19 | p_vs_e6_full=0.19
+   metodo=z: todos os modelos | val_EM=8.5 | test_EM=9.65 | ic95=[8.95, 10.44] | p_vs_e5_edit=4.7e-97 | p_vs_e2_cont=1.5e-94 | p_vs_e6_full=1.9e-94
+   metodo=rank: todos os modelos | val_EM=7.85 | test_EM=8.95 | ic95=[8.24, 9.72] | p_vs_e5_edit=2.9e-106 | p_vs_e2_cont=4.5e-104 | p_vs_e6_full=7.7e-105
+   metodo=ESCOLHIDO NA VALIDAÇÃO: soma, e5_edit+e6_full | val_EM=23.0 | test_EM=24.03 | ic95=[22.96, 25.16] | p_vs_e5_edit=4.3e-05 | p_vs_e2_cont=4.2e-07 | p_vs_e6_full=4.9e-07
+   metodo=oráculo | val_EM=57.25 | test_EM=57.63 | ic95=[56.38, 58.89] | p_vs_e5_edit=0 | p_vs_e2_cont=0 | p_vs_e6_full=0

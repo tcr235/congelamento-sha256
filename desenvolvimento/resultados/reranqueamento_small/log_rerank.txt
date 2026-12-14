@@ -1,0 +1,27 @@
+modelos: ['e0', 'e0_ctrl', 'e2_cont', 'e3_small', 'e4_peso', 'e5_edit', 'e6_full'] | validação: 2000 | teste: 5835
+candidatos por exemplo (teste): 27.8
+
+seleção na validação:
+   {'proibir_copia': 0, 'modelos': 'e5_edit', 'n_modelos': 1, 'val_EM': 21.9}
+   {'proibir_copia': 1, 'modelos': 'e5_edit', 'n_modelos': 1, 'val_EM': 21.9}
+
+ESCOLHIDO NA VALIDAÇÃO: modelos=['e5_edit'] proibir_cópia=False (val EM 21.90)
+
+TESTE:
+   metodo=e0 (top-1) | val_EM=18.9 | test_EM=20.96 | ic95=[19.91, 22.01] | so_ref_acerta=283 | so_este_acerta=232 | mcnemar_p_vs_e2_cont=0.027
+   metodo=e0_ctrl (top-1) | val_EM=19.1 | test_EM=19.59 | ic95=[18.54, 20.62] | so_ref_acerta=387 | so_este_acerta=256 | mcnemar_p_vs_e2_cont=2.7e-07
+   metodo=e2_cont (top-1) | val_EM=20.8 | test_EM=21.83 | ic95=[20.74, 22.90] | so_ref_acerta=0 | so_este_acerta=0 | mcnemar_p_vs_e2_cont=1
+   metodo=e3_small (top-1) | val_EM=17.7 | test_EM=18.97 | ic95=[17.98, 19.98] | so_ref_acerta=417 | so_este_acerta=250 | mcnemar_p_vs_e2_cont=1e-10
+   metodo=e4_peso (top-1) | val_EM=17.15 | test_EM=18.11 | ic95=[17.16, 19.09] | so_ref_acerta=470 | so_este_acerta=253 | mcnemar_p_vs_e2_cont=5.8e-16
+   metodo=e5_edit (top-1) | val_EM=21.5 | test_EM=22.33 | ic95=[21.23, 23.39] | so_ref_acerta=408 | so_este_acerta=437 | mcnemar_p_vs_e2_cont=0.34
+   metodo=e6_full (top-1) | val_EM=21.5 | test_EM=21.87 | ic95=[20.86, 22.98] | so_ref_acerta=226 | so_este_acerta=228 | mcnemar_p_vs_e2_cont=0.96
+   metodo=e0 + proibir cópia | val_EM=20.05 | test_EM=21.71 | ic95=[20.63, 22.81] | so_ref_acerta=262 | so_este_acerta=255 | mcnemar_p_vs_e2_cont=0.79
+   metodo=e0_ctrl + proibir cópia | val_EM=20.55 | test_EM=21.15 | ic95=[20.12, 22.23] | so_ref_acerta=339 | so_este_acerta=299 | mcnemar_p_vs_e2_cont=0.12
+   metodo=e2_cont + proibir cópia | val_EM=21.35 | test_EM=22.13 | ic95=[21.01, 23.27] | so_ref_acerta=0 | so_este_acerta=17 | mcnemar_p_vs_e2_cont=1.5e-05
+   metodo=e3_small + proibir cópia | val_EM=19.7 | test_EM=21.05 | ic95=[20.00, 22.11] | so_ref_acerta=346 | so_este_acerta=300 | mcnemar_p_vs_e2_cont=0.077
+   metodo=e4_peso + proibir cópia | val_EM=18.5 | test_EM=19.37 | ic95=[18.37, 20.38] | so_ref_acerta=434 | so_este_acerta=290 | mcnemar_p_vs_e2_cont=9.7e-08
+   metodo=e5_edit + proibir cópia | val_EM=21.5 | test_EM=22.33 | ic95=[21.22, 23.39] | so_ref_acerta=408 | so_este_acerta=437 | mcnemar_p_vs_e2_cont=0.34
+   metodo=e6_full + proibir cópia | val_EM=22.0 | test_EM=22.04 | ic95=[20.96, 23.10] | so_ref_acerta=222 | so_este_acerta=234 | mcnemar_p_vs_e2_cont=0.61
+   metodo=rerank: todos os modelos | val_EM=6.0 | test_EM=7.54 | ic95=[6.87, 8.21] | so_ref_acerta=1072 | so_este_acerta=238 | mcnemar_p_vs_e2_cont=1.4e-126
+   metodo=RERANK ESCOLHIDO NA VALIDAÇÃO (e5_edit) | val_EM=21.9 | test_EM=22.91 | ic95=[21.87, 23.99] | so_ref_acerta=390 | so_este_acerta=453 | mcnemar_p_vs_e2_cont=0.033
+   metodo=oráculo (referência entre os candidatos) | val_EM=64.65 | test_EM=64.13 | ic95=[62.91, 65.35] | so_ref_acerta=0 | so_este_acerta=2468 | mcnemar_p_vs_e2_cont=0
