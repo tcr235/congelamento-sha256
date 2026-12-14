@@ -39,7 +39,7 @@ código de análise congelado antes dos resultados (`confirmatorio/codet5_refine
 
 ## Como reproduzir a fase confirmatória
 
-O passo a passo completo está em `confirmatorio/codet5_refine/LEIA-ME.md`. Em resumo, no cluster (Slurm):
+No cluster (Slurm), a ordem é:
 
 ```
 bash 1_instalar.sh            # ambiente Python 3.10, CodeT5-base e dados do CodeXGLUE em cache local
